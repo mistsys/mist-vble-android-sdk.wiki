@@ -105,58 +105,55 @@ The type of message let you know whether that is for vBeacon or zone, for zone i
 
 For more detail you can see the implementation in the sample app here 
 ## Other Callbacks
-* Using following callbacks you will get the log and status of SDK 
 
 `public void onLocationUpdated(LatLng location, MSTMap[] maps, SourceType locationSource, Date dateUpdated);`
 
-	This method returns the updated location of the mobile client (as a point (X, Y) 
+This method returns the updated location of the mobile client (as a point (X, Y) 
 measured in meters from the map origin, i.e., relative X, Y).
 
-public void onMapUpdated(MSTMap map, Date dateUpdated);
+`public void onMapUpdated(MSTMap map, Date dateUpdated);`
 
-	This method returns the updated map for the organization.
+This method returns the updated map for the organization.
 	
-public void onBeaconDetected(MSTBeacon[] beaconArray, String region, Date dateUpdated);
+`public void onBeaconDetected(MSTBeacon[] beaconArray, String region, Date dateUpdated);`
 	
 This method returns the Arraylist of beacons that were found in the region of the registered organization.
 
-public void onBeaconListUpdated(HashMap<String, HashMap<Integer, Integer[]>> beaconList, Date dateUpdated);
+`public void onBeaconListUpdated(HashMap<String, HashMap<Integer, Integer[]>> beaconList, Date dateUpdated);`
 
 This method retuns a HashMap of beacons with UUID as the key, that are found in the organization.
 
-public void onPressureUpdated(double pressure, Date dateUpdated);
+`public void onPressureUpdated(double pressure, Date dateUpdated);`
 
 This method returns the updated pressure when available to the app. The pressure will be a double measured in millibars.
 
-public void onBeaconDetected(JSONArray jsonArray, Date date);
+`public void onBeaconDetected(JSONArray jsonArray, Date date);`
 	
 This method returns the JSONArray of beacons that were heard in a second.
 
-public void onVirtualBeaconListUpdated(MSTVirtualBeacon[] virtualBeacons, Date dateUpdated)
+`public void onVirtualBeaconListUpdated(MSTVirtualBeacon[] virtualBeacons, Date dateUpdated)`
 
-This method returns an array of virtual beacons associated with the current map of
- the Organization.
+This method returns an array of virtual beacons associated with the current map of the Organization.
 
-public void onClientInformationUpdated(String clientName);
+`public void onClientInformationUpdated(String clientName);`
 	
-	clientName: Client name that was updated
+This method returns clientName information
 	
-public void onMistErrorReceived(String message, Date date);
+`public void onMistErrorReceived(String message, Date date);`
 
 This method notifies the host application about any errors encountered.
 
-public void onMistRecommendedAction(String message);
+`public void onMistRecommendedAction(String message);`
 	
-	This method notifies the host application about any actions that need to be taken.
+This method notifies the host application about any actions that need to be taken.
 
-public void receivedLogMessageForCode(String message, MSTCentralManagerStatusCode code);
+`public void receivedLogMessageForCode(String message, MSTCentralManagerStatusCode code);`
 	
 This method notifies the host application about the status of the MSTCentralManager.
 
-public void receivedVerboseLogMessage(String message);
+`public void receivedVerboseLogMessage(String message);`
 	
-This method notifies the host application about the verbose state of
- the MSTCentralManager status.
+This method notifies the host application about the verbose state of the MSTCentralManager status.
 
 	
 
@@ -173,12 +170,12 @@ You also have option to set the the Beacon scanning mode as well.
 We can set state and paraters with something like below:
 
 
-Background : 
-mstCentralManager.setAppMode(new AppModeParams(AppMode.BACKGROUND,BatteryUsage.LOW_BATTERY_USAGE_LOW_ACCURACY,mShouldWorkInBackground,mSendDuration,mRestDuration))
+Background :
+`mstCentralManager.setAppMode(new AppModeParams(AppMode.BACKGROUND,BatteryUsage.LOW_BATTERY_USAGE_LOW_ACCURACY,mShouldWorkInBackground,mSendDuration,mRestDuration))`
 
 
 Foreground:
-mstCentralManager.setAppMode(new AppModeParams(AppMode.FOREGROUND,BatteryUsage.HIGH_BATTERY_USAGE_HIGH_ACCURACY,mShouldWorkInBackground,mSendDuration,mRestDuration))
+`mstCentralManager.setAppMode(new AppModeParams(AppMode.FOREGROUND,BatteryUsage.HIGH_BATTERY_USAGE_HIGH_ACCURACY,mShouldWorkInBackground,mSendDuration,mRestDuration))`
  
 
 For more detail you can see the implementation in the sample app here 
@@ -194,16 +191,16 @@ We have a sample for wake up which can be found here
 
 
 
-Maps Supported
-Mist map 
-Jibestream (under development)
-Micello 
+# Maps Supported
+* Mist map 
+* Jibestream (under development)
+* Micello 
 
 Conversion from Mist coordinates to other maps
 Jibestream :
 
-jibestreamX = (mistX *1000)/mmpp
-jibestreamY = (mistY *1000)/mmpp
+`jibestreamX = (mistX *1000)/mmpp`
+`jibestreamY = (mistY *1000)/mmpp`
 
 Where mmpp is MilliMeterPerPixel which is specific to map and will be provided by jibestream itself
 
