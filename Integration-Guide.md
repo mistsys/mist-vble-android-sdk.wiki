@@ -12,11 +12,29 @@ Mist SDK will provide you the indoor bluedot experience using Mist’s 16 vBLE a
 * Bluetooth
 
 # Getting started
-You can get the Mist core SDK from Jcenter using following:
+To integrate with Mist SDK you need to include both 'Core SDK' and 'DR SDK' libraries in your Application project.
 
-`implementation 'com.mist:core-sdk:1.5.0'`
+For integrating Mist core SDK you need to download the 'sdk_framework.aar' from the SDK release folder and place it in libs folder of your application than add following lines in their build.gradle
 
+`compile(name:‘sdk_framework’, ext:‘aar’)`
 
+For integrating DR SDK you need to download the 'mist-mobile.aar' from the SDK release folder  and place it in libs folder of your application than add following lines in their build.gradle
+
+`compile(name:‘mist-mobile’, ext:‘aar’)`
+
+Also make sure to add following in build.gradle so that above libraries can be located and used while compilation
+
+Under dependencies block
+
+`compile fileTree(include: [‘*.jar’], dir: ‘libs’)`
+
+Under repositories block
+
+`flatDir {`
+`dirs ‘libs’`
+`}`
+
+For more details please refer to one of the Sample Apps.
 
 # Initializing Mist SDK
 To initialize Mist SDK you need Organization Secret and Organization Id. To get these details you have to enroll the Device with the Invitation Secret.
@@ -155,7 +173,6 @@ This method notifies the host application about the status of the MSTCentralMana
 	
 This method notifies the host application about the verbose state of the MSTCentralManager status.
 
-	
 
 # Background Mode
 Mist SDK do have power optimised way of working in background for the use case of analytics.
