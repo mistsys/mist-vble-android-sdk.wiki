@@ -34,7 +34,7 @@ Under repositories block
 `dirs ‘libs’`
 `}`
 
-For more details please refer to one of the Sample Apps.
+For more details please refer to one of the [Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp).
 
 # Initializing Mist SDK
 To initialize Mist SDK you need Organization Secret and Organization Id. To get these details you have to enroll the Device with the Invitation Secret.
@@ -90,7 +90,7 @@ latency : latency in network
 heading : compass heading
 headingFlag : availability of compass heading
 
-For more detail you can see the implementation in the sample app here 
+For more detail you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp/mist-sample-indoor-location) 
 
 
 ## Getting Zone/vBLE Notifications
@@ -108,7 +108,7 @@ You will get the vBeacon notification in following callback
 
 The type of message let you know whether that is for vBeacon or zone, for vBeacon its ‘zone-event-vb’
 
-For more detail you can see the implementation in the sample app here 
+For more detail you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp/mist-sample-vbeacon-zone-notifications) 
 
 Zone:
 Zone is like a big area or room for which you might want to get the notification to provide vicinity related information to your customer.
@@ -121,7 +121,7 @@ You will get the zone notification in following callback
 
 The type of message let you know whether that is for vBeacon or zone, for zone its ‘zones-events’
 
-For more detail you can see the implementation in the sample app here 
+For more detail you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp/mist-sample-vbeacon-zone-notifications) 
 ## Other Callbacks
 
 `public void onLocationUpdated(LatLng location, MSTMap[] maps, SourceType locationSource, Date dateUpdated);`
@@ -195,16 +195,16 @@ Foreground:
 `mstCentralManager.setAppMode(new AppModeParams(AppMode.FOREGROUND,BatteryUsage.HIGH_BATTERY_USAGE_HIGH_ACCURACY,mShouldWorkInBackground,mSendDuration,mRestDuration))`
  
 
-For more detail you can see the implementation in the sample app here 
+For more detail you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp/mist-sample-background) 
 
 # App Wake Up
 App wakeup is like waking up the app from killed state when its get in range of register beacon.
 This is more of app side feature and nothing to do with SDK.
 You can however start the SDK in background when you receive the callback in killed state and use it for analytics purpose rather the navigation/location.
 
-For wakeup we are using the Google Nearby API ( https://developers.google.com/nearby/messages/android/get-started ). 
+For wakeup we are using the [Google Nearby API](https://developers.google.com/nearby/messages/android/get-started)  
 
-We have a sample for wake up which can be found here
+We have a sample for wake up which can be found [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp/mist-sample-wakeup)
 
 
 
