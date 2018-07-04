@@ -12,6 +12,17 @@ Mist SDK will provide you the indoor bluedot experience using Mist’s 16 vBLE a
 * Bluetooth
 
 # Getting started
+There are two ways to integrate Mist SDK.
+ * From Jcenter (Recommended)
+* Manual adding of .aar to project from here
+
+## From Jcenter
+Add the following in your app module build.gradle, This will take care of both Mist Core SDK and DR SDK
+
+`implementation 'com.mist:core-sdk:1.6.1’`
+
+## Manual Adding of .aar
+
 To integrate with Mist SDK you need to include both 'Core SDK' and 'DR SDK' libraries in your Application project.
 
 For integrating Mist core SDK you need to download the 'sdk_framework.aar' from the SDK release folder and place it in libs folder of your application than add following lines in their build.gradle
@@ -132,9 +143,9 @@ measured in meters from the map origin, i.e., relative X, Y).
 `public void onMapUpdated(MSTMap map, Date dateUpdated);`
 
 This method returns the updated map for the organization.
-	
+    
 `public void onBeaconDetected(MSTBeacon[] beaconArray, String region, Date dateUpdated);`
-	
+    
 This method returns the Arraylist of beacons that were found in the region of the registered organization.
 
 `public void onBeaconListUpdated(HashMap<String, HashMap<Integer, Integer[]>> beaconList, Date dateUpdated);`
@@ -146,7 +157,7 @@ This method retuns a HashMap of beacons with UUID as the key, that are found in 
 This method returns the updated pressure when available to the app. The pressure will be a double measured in millibars.
 
 `public void onBeaconDetected(JSONArray jsonArray, Date date);`
-	
+    
 This method returns the JSONArray of beacons that were heard in a second.
 
 `public void onVirtualBeaconListUpdated(MSTVirtualBeacon[] virtualBeacons, Date dateUpdated)`
@@ -154,23 +165,23 @@ This method returns the JSONArray of beacons that were heard in a second.
 This method returns an array of virtual beacons associated with the current map of the Organization.
 
 `public void onClientInformationUpdated(String clientName);`
-	
+    
 This method returns clientName information
-	
+    
 `public void onMistErrorReceived(String message, Date date);`
 
 This method notifies the host application about any errors encountered.
 
 `public void onMistRecommendedAction(String message);`
-	
+    
 This method notifies the host application about any actions that need to be taken.
 
 `public void receivedLogMessageForCode(String message, MSTCentralManagerStatusCode code);`
-	
+    
 This method notifies the host application about the status of the MSTCentralManager.
 
 `public void receivedVerboseLogMessage(String message);`
-	
+    
 This method notifies the host application about the verbose state of the MSTCentralManager status.
 
 
@@ -222,7 +233,6 @@ Jibestream :
 Where mmpp is MilliMeterPerPixel which is specific to map and will be provided by jibestream itself
 
 
-	
-	
-
+    
+    
 
