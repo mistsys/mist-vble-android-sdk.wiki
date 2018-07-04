@@ -14,7 +14,7 @@ Mist SDK will provide you the indoor bluedot experience using Mist’s 16 vBLE a
 # Getting started
 There are two ways to integrate Mist SDK.
  * From Jcenter (Recommended)
-* Manual adding of .aar to project from here
+* Manual adding of .aar to project from [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/Library)
 
 ## From Jcenter
 Add the following in your app module build.gradle, This will take care of both Mist Core SDK and DR SDK
