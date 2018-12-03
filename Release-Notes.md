@@ -8,7 +8,7 @@ Release Date - 12/03/2018
 1.  EU Support
 2.  Fixes in DeadReckoning 
 3.  Connectivity stability changes
-4.  Sites search API Integration -> Performance optimization for handling orgs with a high number of sites
+4.  Performance optimization for handling orgs with a high number of sites
 5.  Misc Bug Fixes
 
 ## SDK v1.6.1
