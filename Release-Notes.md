@@ -1,6 +1,16 @@
 
 # Current Build
 
+## SDK v2.0.0
+Release Date - 12/03/2018
+
+### Major Updates:
+1.  EU Support
+2.  Fixes in DeadReckoning 
+3.  Connectivity stability changes
+4.  Sites search API Integration
+5.  Misc Bug Fixes
+
 ## SDK v1.6.1
 Release Date - 07/04/2018
 
