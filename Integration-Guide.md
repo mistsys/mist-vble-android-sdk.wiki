@@ -19,7 +19,7 @@ There are two ways to integrate Mist SDK.
 ## From Jcenter
 Add the following in your app module build.gradle, This will take care of both Mist Core SDK and DR SDK
 
-`implementation 'com.mist:core-sdk:1.6.1’`
+`implementation 'com.mist:core-sdk:2.0.0’`
 
 ## Manual Adding of .aar
 
