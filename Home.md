@@ -34,11 +34,11 @@ To integrate with Mist SDK you need to include both 'Core SDK' and 'DR SDK' libr
 
 For integrating Mist core SDK you need to download the 'sdk_framework.aar' from the SDK release folder and place it in libs folder of your application than add following lines in their build.gradle
 
-`compile(name:‘sdk_framework’, ext:‘aar’)`
+`implementation(name:‘sdk_framework’, ext:‘aar’)`
 
 For integrating DR SDK you need to download the 'mist-mobile.aar' from the SDK release folder  and place it in libs folder of your application than add following lines in their build.gradle
 
-`compile(name:‘mist-mobile’, ext:‘aar’)`
+`implementation(name:‘mist-mobile’, ext:‘aar’)`
 
 Also, make sure to add the following in build.gradle so that above libraries can be located and used while compilation
 
