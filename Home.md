@@ -1,5 +1,5 @@
 # Overview
-Mist SDK will provide you with the indoor bluedot experience using Mist’s 16 vBLE antenna array Access point. Using this SDK you will know where the user is and can provide proximity related notification using Mist patented vBeacon technology.  
+Mist SDK provides indoor bluedot experience using Mist’s 16 vBLE antenna array Access point. Using this SDK you will know user's location and can provide proximity related notification using Mist patented vBeacon technology.  
 
 # System requirements
 * minSDK : API 21
@@ -44,7 +44,7 @@ Also, make sure to add the following in build.gradle so that above libraries can
 
 Under dependencies block
 
-`compile fileTree(include: [‘*.jar’], dir: ‘libs’)`
+`implementation fileTree(include: [‘*.jar’], dir: ‘libs’)`
 
 Under repositories block
 
@@ -216,13 +216,11 @@ Foreground:
 For more detail, you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp/mist-sample-background) 
 
 # App Wake Up
-App wakeup is like waking up the app from the killed state when its get in range of register beacon.
-This is more of app side feature and nothing to do with SDK.
-You can, however, start the SDK in the background when you receive the callback in killed state and use it for analytics purpose rather the navigation/location.
+App wakeup wakes up the app from killed state when it is in the range of registered beacon. This is an app feature. It can be used to start SDK in background for data collection and analytics.
 
 For wakeup, we are using the [Google Nearby API](https://developers.google.com/nearby/messages/android/get-started)  
 
-We have a sample for the wake up which can be found [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp/mist-sample-wakeup)
+Sample for the wake up which can be found [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp/mist-sample-wakeup)
 
 
 
