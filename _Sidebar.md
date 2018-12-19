@@ -6,3 +6,4 @@
 
 [Zone/vBLE Notifications](Mist-zones-and-vBLE-notification)
 
+[Release Notes](Release-notes)
