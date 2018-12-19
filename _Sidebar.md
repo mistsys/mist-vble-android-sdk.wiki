@@ -4,5 +4,5 @@
 # Advanced Features
 [Indoor Location](indoor-location)
 
-[Zone/vBLE Notifications](Zone/vBLE-notifications)
+[Zone/vBLE Notifications](Mist-zones-and-vBLE-notification)
 
