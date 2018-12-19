@@ -32,33 +32,33 @@ While manually setting up SDK, include both 'Mist Core SDK' and 'DR SDK' in you 
 For more details please refer to one of the [Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp)
 
 ### Initialize SDK
-To initialize Mist SDK you need organization secret and organization id. To get these details you have to enroll the Device with the Invitation Secret.
+To initialize Mist SDK you need organization secret and organization id. To get these details please enroll the Device with the Invitation Secret.
 
-Invitation Secret: you can create one from Mist portal at the following path: Organization -> Mobile SDK
+Invitation Secret: This can be generated from Mist portal at the following path: Organization -> Mobile SDK.
 
 ```
 mstOrgCredentialsManager.enrollDeviceWithToken(invitation_secret);
 ```
 
-You will get the required detail in enrollment callback
+You will receive the org detail in enrollment callback:
 
 ```
 MSTOrgCredentialsCallback.onReceivedSecret(String orgName, String orgID, String orgSecret, String error,String envType)
 ```
 
-Use above required info for starting the SDK like following
+Use the org info for starting the SDK:
 
 ```
 MSTCentralManager mstCentralManager = new MSTCentralManager (application, orgID,orgSecret, mstCentralManagerIndoorOnlyListener);
 ```
 
-Call start API of MSTCentralManager to start the SDK
+Call start API of MSTCentralManager to start the SDK:
 
 ```
 mstCentralManager.start();
 ```
 
-To stop receiving callbacks from Mist SDK use:
+Call stop on MSTCentralManager to stop receiving callbacks from Mist SDK:
 
 ```
 mstCentralManager.stop();
