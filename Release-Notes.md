@@ -17,7 +17,7 @@ Release Date - 07/04/2018
 ### Major Updates:
 1. Now Mist Core SDK from Jcenter will also resolve the DR SDK dependency by its own so we don’t need to add the DR SDK separately
 
-Note: With this release, the developer don’t need to integrate two AAR libraries in their project, but just one dependency from Jcenter. Please visit section of  Integration Guide [here](https://github.com/mistsys/mist-vble-android-sdk/wiki/Integration-Guide#from-jcenter). 
+Note: With this release, the developer don’t need to integrate two AAR libraries in their project, but just one dependency from Jcenter. Please visit section of  Integration Guide [here](https://github.com/mistsys/mist-vble-android-sdk/wiki#using-jcenterrecommended). 
 
 ## SDK v1.6.0
 Release Date - 06/06/2018
