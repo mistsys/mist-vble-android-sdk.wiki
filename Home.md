@@ -37,10 +37,12 @@ For more details please refer to one of the [Sample Apps](https://github.com/mis
 ### Initialize SDK
 To initialize Mist SDK you need organization secret and organization id. 
 
-1. Obtain the invitation token from the Mist portal at the following path: Organization -> Mobile SDK. Use the token to obtain the org_id and secret via onReceivedSecret callback:
+1. Obtain the invitation token from the Mist portal at the following path: Organization -> Mobile SDK. Use the 
+   token to obtain the org_id and secret via onReceivedSecret callback:
    
-```
-MSTOrgCredentialsManager mstOrgCredentialsManager = new MSTOrgCredentialsManager(getApplication(), new MSTOrgCredentialsCallback(){
+   ```
+   MSTOrgCredentialsManager mstOrgCredentialsManager = new MSTOrgCredentialsManager(getApplication(), new 
+   MSTOrgCredentialsCallback(){
 	/**
 	 * @param orgName   Organization Name for the QR code
 	 * @param orgID     Organization ID for the QR code
@@ -48,12 +50,13 @@ MSTOrgCredentialsManager mstOrgCredentialsManager = new MSTOrgCredentialsManager
 	 * @param error     Error, if the information was not obtainable
 	 */
 	@Override
-	public void onReceivedSecret(String orgName, String orgID, String sdkSecret, String error, String envType) {
+	public void onReceivedSecret(String orgName, String orgID, String sdkSecret, String error, String envType) 
+   {
 		// Store orgID and sdkSecret to be used next to initialize MSTCentralManager.
 	}
-});
-mstOrgCredentialsManager.enrollDeviceWithToken(invitation_secret);
-```
+   });
+   mstOrgCredentialsManager.enrollDeviceWithToken(invitation_secret);
+   ```
 2. Use the org_id and secret for starting the SDK and implements the CentralManagerIndoorOnlyListener callbacks:
    ```
    MSTCentralManager mstCentralManager = new MSTCentralManager (application, orgID, orgSecret, 
