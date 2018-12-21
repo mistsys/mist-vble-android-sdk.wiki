@@ -8,57 +8,64 @@ Mist provides indoor blue dot navigation experience with 16 vBLE antenna array i
 * Target Android SDK: API 27<sup>1<sup>
 * Latest Mist SDK: 2.0
 
-### <sup>1<sup>  If your app is targeting API level 28 (Android 9.0) or above, you must include the following declaration within the <application> element of AndroidManifest.xml.`<uses-library android:name="org.apache.http.legacy" android:required="false" />`
+<sup>1. If your app is targeting API level 28 (Android 9.0) or above, you must include the following declaration within the <application> element of AndroidManifest.xml. `<uses-library android:name="org.apache.http.legacy" android:required="false" />`</sup>
 
-## Integrate Mist SDK
+## Integrate MistSDK
+
 Our SDK can be integrate by using one of the following ways:
-   ### **Using Jcenter(Recommended)**
-   Add the following in your app module build.gradle, This will take care of both Mist Core SDK and DR SDK
 
-   ```
-   implementation 'com.mist:core-sdk:2.0.0’
-   ```
-   _Or_
+### **JCenter (Recommended)**
+Add the following in your app module build.gradle, This will take care of both Mist Core SDK and DR SDK
 
-   ### **Manually Adding .aar**
-   While manually setting up SDK, include both 'Mist Core SDK' and 'DR SDK' in you application project. 
-   * Download 'sdk-framework.aar' and 'mist-mobile.aar' from [SDK release folder](https://github.com/mistsys/mist- 
-   vble-android-sdk/tree/master/Library) 
-   * Add following to app/build.gradle in dependencies
-      * `implementation(name:‘sdk_framework’, ext:‘aar’)`
-      * `implementation(name:‘mist-mobile’, ext:‘aar’)`
-      * `implementation fileTree(include: [‘*.jar’], dir: ‘libs’)`
-   In project/build.gradle, add following in repositories
-   `flatDir { dirs ‘libs’ }`
+```
+implementation 'com.mist:core-sdk:2.0.0’
+```
+_or_
+
+### **Manual Adding sdk_framework.aar**
+While manually setting up SDK, include both 'Mist Core SDK' and 'DR SDK' in you application project. 
+* Download 'sdk-framework.aar' and 'mist-mobile.aar' from [SDK Releases](https://github.com/mistsys/mist-vble-android-sdk/tree/master/Library) 
+* Add following to app/build.gradle in dependencies
+  * `implementation(name:‘sdk_framework’, ext:‘aar’)`
+  * `implementation(name:‘mist-mobile’, ext:‘aar’)`
+  * `implementation fileTree(include: [‘*.jar’], dir: ‘libs’)`
+In project/build.gradle, add following in repositories
+`flatDir { dirs ‘libs’ }`
 
 For more details please refer to one of the [Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp)
 
 ### Initialize SDK
 To initialize Mist SDK you need organization secret and organization id. 
-1. To get these details please enroll the Device with the Invitation Secret. Invitation secret can be generated 
-   from Mist portal at the following path: Organization -> Mobile SDK.
+
+1. Obtain org_id and secret via onReceivedSecret callback:
+   
+```
+MSTOrgCredentialsManager mstOrgCredentialsManager = new MSTOrgCredentialsManager(getApplication(), new MSTOrgCredentialsCallback(){
+	/**
+	 * @param orgName   Organization Name for the QR code
+	 * @param orgID     Organization ID for the QR code
+	 * @param sdkSecret SDK Secret token to be used to connect to Mist Cloud
+	 * @param error     Error, if the information was not obtainable
+	 */
+	@Override
+	public void onReceivedSecret(String orgName, String orgID, String sdkSecret, String error, String envType) {
+		// Store orgID and sdkSecret to be used next to initialize MSTCentralManager.
+	}
+});
+```
+2. Use the org_id and secret for starting the SDK and implements the CentralManagerIndoorOnlyListener callbacks:
    ```
-   mstOrgCredentialsManager.enrollDeviceWithToken(invitation_secret);
-   ```
-1. You will receive the org detail in enrollment callback:
-   ```
-   MSTOrgCredentialsCallback.onReceivedSecret(String orgName, String orgID, String orgSecret, String error,String 
-   envType)
-   ```
-1. Use the org info for starting the SDK:
-   ```
-   MSTCentralManager mstCentralManager = new MSTCentralManager (application, orgID,orgSecret, 
+   MSTCentralManager mstCentralManager = new MSTCentralManager (application, orgID, orgSecret, 
    mstCentralManagerIndoorOnlyListener);
    ```
-1. Call start API of MSTCentralManager to start the SDK:
+3. Call start API of MSTCentralManager to start the SDK:
    ```
    mstCentralManager.start();
    ```
-1. Call stop on MSTCentralManager to stop receiving callbacks from Mist SDK:
+4. Call stop on MSTCentralManager to stop receiving callbacks from Mist SDK:
    ```
    mstCentralManager.stop();
    ```
-
 ### Getting Location Info
 Location response is used to know the position of the user in that particular floorplan. To get location information from Mist SDK implement **MSTCentralManagerIndoorOnlyListener** callbacks in your application. Following callback returns updated location of the device as a point (X,Y) measured in meters from the map origin:
 
@@ -68,13 +75,13 @@ onRelativeLocationUpdated(MSTPoint relativeLocation, MSTMap[] maps, Date dateUpd
 
 You can get the map detail of your current map from the MSTMap[0].
 
-* **MSTPoint** x: relative x,
-* **MSTPoint** y: relative y,
-* **hasMotion**: is the user in motion ,
-* **mstPointType**: type Cloud, 
-* **Last known latency**: latency in the network,
-* **heading**: compass heading,
-* **headingFlag**: availability of compass heading
+**relativeLocation** object contains the following user information:
+- x, y: user location
+- hasMotion: is the user in motion ,
+- mstPointType: type Cloud, 
+- latency: latency in the network,
+- heading: compass heading,
+- headingFlag: availability of compass heading
 
 For more detail, you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp/mist-sample-indoor-location)
 
