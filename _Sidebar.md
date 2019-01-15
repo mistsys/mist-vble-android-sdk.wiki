@@ -5,3 +5,10 @@
 
 ### Features
 [Zone/vBLE Notifications](Zones-and-vBLE-push-notification)
+
+### Advanced Features
+[Other Callbacks](Other-callbacks)
+
+[Background Mode](Background-mode)
+
+[Maps Supported](Maps-supported)
