@@ -17,7 +17,7 @@ Our SDK can be integrate by using one of the following ways:
 ### **JCenter (Recommended)**
 Add the following in your app module build.gradle, This will take care of both Mist Core SDK and DR SDK
 
-```
+```gradle
 implementation 'com.mist:core-sdk:2.0.0’
 ```
 _or_
@@ -26,11 +26,15 @@ _or_
 While manually setting up SDK, include both 'Mist Core SDK' and 'DR SDK' in you application project. 
 * Download 'sdk-framework.aar' and 'mist-mobile.aar' from [SDK Releases](https://github.com/mistsys/mist-vble-android-sdk/tree/master/Library) 
 * Add following to app/build.gradle in dependencies
-  * `implementation(name:‘sdk_framework’, ext:‘aar’)`
-  * `implementation(name:‘mist-mobile’, ext:‘aar’)`
-  * `implementation fileTree(include: [‘*.jar’], dir: ‘libs’)`
+```gradle
+implementation(name:‘sdk_framework’, ext:‘aar’)
+implementation(name:‘mist-mobile’, ext:‘aar’)
+implementation fileTree(include: [‘*.jar’], dir: ‘libs’)
+```
 In project/build.gradle, add following in repositories
+```gradle
 `flatDir { dirs ‘libs’ }`
+```
 
 For more details please refer to one of the [Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp)
 
@@ -40,7 +44,7 @@ To initialize Mist SDK you need organization secret and organization id.
 1. Obtain the invitation token from the Mist portal at the following path: Organization -> Mobile SDK. Use the 
    token to obtain the org_id and secret via onReceivedSecret callback:
    
-   ```
+   ```java
    MSTOrgCredentialsManager mstOrgCredentialsManager = new MSTOrgCredentialsManager(getApplication(), new 
    MSTOrgCredentialsCallback(){
 	/**
@@ -58,22 +62,22 @@ To initialize Mist SDK you need organization secret and organization id.
    mstOrgCredentialsManager.enrollDeviceWithToken(invitation_secret);
    ```
 2. Use the org_id and secret for starting the SDK and implements the CentralManagerIndoorOnlyListener callbacks:
-   ```
+   ```java
    MSTCentralManager mstCentralManager = new MSTCentralManager (application, orgID, orgSecret, 
    mstCentralManagerIndoorOnlyListener);
    ```
 3. Call start API of MSTCentralManager to start the SDK:
-   ```
+   ```java
    mstCentralManager.start();
    ```
 4. Call stop on MSTCentralManager to stop receiving callbacks from Mist SDK:
-   ```
+   ```java
    mstCentralManager.stop();
    ```
 ### Getting Location Info
 Location response is used to know the position of the user in that particular floorplan. To get location information from Mist SDK implement **MSTCentralManagerIndoorOnlyListener** callbacks in your application. Following callback returns updated location of the device as a point (X,Y) measured in meters from the map origin:
 
-```
+```java
 onRelativeLocationUpdated(MSTPoint relativeLocation, MSTMap[] maps, Date dateUpdated)
 ```
 
