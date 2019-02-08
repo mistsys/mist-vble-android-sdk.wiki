@@ -77,11 +77,12 @@ To initialize Mist SDK you need organization secret and organization id.
 ### Getting Location Info
 Location response is used to know the position of the user in that particular floorplan. To get location information from Mist SDK implement **MSTCentralManagerIndoorOnlyListener** callbacks in your application. Following callback returns updated location of the device as a point (X,Y) measured in meters from the map origin:
 
+## Relative coordinates based on top-left origin in meters (x, y)
 ```java
 onRelativeLocationUpdated(MSTPoint relativeLocation, MSTMap[] maps, Date dateUpdated)
 ```
 
-You can get the map detail of your current map from the MSTMap[0].
+The current map can be retrieved by maps[0].
 
 **relativeLocation** object contains the following user information:
 - x, y: user location
@@ -91,6 +92,25 @@ You can get the map detail of your current map from the MSTMap[0].
 - heading: compass heading,
 - headingFlag: availability of compass heading
 
+## Lat/Long coordinate
+```java
+onDRRelativeLocationUpdated(JSONObject drInfo, MSTMap mstMap, Date date)
+```
+The latitude and longitude coordinate can be found inside the JSONObject.
+```json
+{
+  "Raw": {
+...
+    "Lat": 36.562600,
+    "Lon": -118.957490,
+...
+  },
+  "Snapped": {
+...
+    "Lat": 36.562600,
+    "Lon": -118.957490,
+...
+  }
+}
+```
 For more detail, you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp/mist-sample-indoor-location)
-
-
