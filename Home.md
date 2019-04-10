@@ -27,13 +27,13 @@ While manually setting up SDK, include both 'Mist Core SDK' and 'DR SDK' in you 
 * Download 'sdk-framework.aar' and 'mist-mobile.aar' from [SDK Releases](https://github.com/mistsys/mist-vble-android-sdk/tree/master/Library) 
 * Add following to app/build.gradle in dependencies
 ```gradle
-implementation(name:‘sdk_framework’, ext:‘aar’)
-implementation(name:‘mist-mobile’, ext:‘aar’)
-implementation fileTree(include: [‘*.jar’], dir: ‘libs’)
+implementation(name:'sdk_framework', ext:'aar')
+implementation(name:'mist-mobile', ext:'aar')
+implementation fileTree(include: ['*.jar'], dir: 'libs')
 ```
 In project/build.gradle, add following in repositories
 ```gradle
-`flatDir { dirs ‘libs’ }`
+flatDir { dirs 'libs'}
 ```
 
 For more details please refer to one of the [Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp)
@@ -54,8 +54,7 @@ To initialize Mist SDK you need organization secret and organization id.
 	 * @param error     Error, if the information was not obtainable
 	 */
 	@Override
-	public void onReceivedSecret(String orgName, String orgID, String sdkSecret, String error, String envType) 
-   {
+	public void onReceivedSecret(String orgName, String orgID, String sdkSecret, String error, String envType) {
 		// Store orgID and sdkSecret to be used next to initialize MSTCentralManager.
 	}
    });
@@ -100,16 +99,12 @@ The latitude and longitude coordinate can be found inside the JSONObject.
 ```json
 {
   "Raw": {
-...
     "Lat": 36.562600,
     "Lon": -118.957490,
-...
   },
   "Snapped": {
-...
     "Lat": 36.562600,
     "Lon": -118.957490,
-...
   }
 }
 ```
