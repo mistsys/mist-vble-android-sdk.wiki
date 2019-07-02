@@ -11,4 +11,6 @@
 
 [Background Mode](Background-mode)
 
+[App Wake Up](App-wake-up)
+
 [Maps Supported](Maps-supported)
