@@ -7,6 +7,7 @@ Table Contents:
 [Initialize SDK](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#initialize-sdk)      
 [Getting Location Info](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#getting-location-info)     
 [Lat/Long coordinate](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#latlong-coordinate)      
+[Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#sample-apps)      
 
 
 ## Overview
@@ -106,7 +107,7 @@ The current map can be retrieved by maps[0].
 - headingFlag: availability of compass heading
 
 ## Lat/Long coordinate
-To get Lat/Lon information from the SDK, you need to implement **MistLocationAdvanceListener** callbacks in your application. Following method returns the Lat/Lon.        
+To get Lat/Lon information along with x/y from the SDK, you need to implement **MistLocationAdvanceListener** callbacks in your application. Following method returns the Lat/Lon.        
 
 ```java
 onDRRelativeLocationUpdated(JSONObject drInfo, MSTMap mstMap, Date date)
@@ -124,4 +125,6 @@ The latitude and longitude coordinate can be found inside the JSONObject.
   }
 }
 ```
-For more detail, you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp/mist-sample-indoor-location)
+
+## Sample Apps
+For more detail, you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp)
