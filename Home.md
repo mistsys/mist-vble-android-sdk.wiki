@@ -1,20 +1,36 @@
-### Overview
+## Welcome to the Mist vBLE Android SDK wiki!
+
+Table Contents:         
+[Overview](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#overview)      
+[Requirements](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#requirements)    
+[Integrate MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#integrate-mistsdk)        
+[Initialize SDK](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#initialize-sdk)      
+[Getting Location Info](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#getting-location-info)     
+[Lat/Long coordinate](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#latlong-coordinate)      
+
+
+## Overview
 Mist provides indoor blue dot navigation experience with 16 vBLE antenna array in Mist Access Point. This guide will provide detailed information on our Android SDK. It will help you configure application to integrate Mist SDK and initialize location services.
 
-### Requirements
+## Requirements
 
-* Android Studio: 3.0+ - This document assumes that reader has basic knowledge of Android development.
-* Minimum Android SDK: API 21
+* Android Studio: 3.0 or later .   
+* Minimum Android SDK: API 21 .   
 * Target Android SDK: API 27<sup>1<sup>
-* Latest Mist SDK: 2.0
+* Latest Mist SDK .  
+* Mist AP wireless network infrastructure .  
+* Access to [Mist Account](https://manage.mist.com/signin.html#!signIn) .      
+* This document assumes that reader has basic knowledge of Android development .    
+  
 
-<sup>1. If your app is targeting API level 28 (Android 9.0) or above, you must include the following declaration within the <application> element of AndroidManifest.xml. `<uses-library android:name="org.apache.http.legacy" android:required="false" />`</sup>
+_Note: If your app is targeting API level 28 (Android 9.0) or above, you must include the following declaration within the <application> element of AndroidManifest.xml._       
+ `<uses-library android:name="org.apache.http.legacy" android:required="false" />`
 
 ## Integrate MistSDK
 
-Our SDK can be integrate by using one of the following ways:
+Our SDK can be integrated by using one of the following ways:
 
-### **JCenter (Recommended)**
+#### **JCenter (Recommended)**
 Add the following in your app module build.gradle, This will take care of both Mist Core SDK and DR SDK
 
 ```gradle
@@ -22,7 +38,7 @@ implementation 'com.mist:core-sdk:2.0.64’
 ```
 _or_
 
-### **Manual Adding sdk_framework.aar**
+#### **Manual Adding sdk_framework.aar**
 While manually setting up SDK, include both 'Mist Core SDK' and 'DR SDK' in you application project. 
 * Download 'sdk-framework.aar' and 'mist-mobile.aar' from [SDK Releases](https://github.com/mistsys/mist-vble-android-sdk/tree/master/Library) 
 * Add following to app/build.gradle in dependencies
@@ -38,7 +54,7 @@ flatDir { dirs 'libs'}
 
 For more details please refer to one of the [Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp)
 
-### Initialize SDK
+## Initialize SDK
 To initialize Mist SDK you need organization secret and organization id. 
 
 1. Obtain the invitation token from the Mist portal at the following path: Organization -> Mobile SDK. Use the 
@@ -71,10 +87,10 @@ MSTOrgCredentialsManager.enrollDeviceWithToken(this,secret, new MSTOrgCredential
    ```java
    mstCentralManager.stop();
    ```
-### Getting Location Info
+## Getting Location Info
 Location response is used to know the position of the user in that particular floorplan. To get location information from Mist SDK implement **MSTCentralManagerIndoorOnlyListener** callbacks in your application. Following callback returns updated location of the device as a point (X,Y) measured in meters from the map origin:
 
-## Relative coordinates based on top-left origin in meters (x, y)
+#### Relative coordinates based on top-left origin in meters (x, y)
 ```java
 onRelativeLocationUpdated(MSTPoint relativeLocation, MSTMap[] maps, Date dateUpdated)
 ```
