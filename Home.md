@@ -10,7 +10,7 @@ Table Contents:
 
 
 ## Overview
-Mist provides indoor blue dot navigation experience with 16 vBLE antenna array in Mist Access Point. This guide will provide detailed information on our Android SDK. It will help you configure application to integrate Mist SDK and initialize location services.
+Mist provides indoor blue dot navigation experience with 16 vBLE antenna array in Mist Access Point. This guide will provide detailed information on our Android SDK. It will help you configure application to integrate Mist SDK and initialize location services.      
 
 ## Requirements
 
@@ -88,7 +88,7 @@ MSTOrgCredentialsManager.enrollDeviceWithToken(this,secret, new MSTOrgCredential
    mstCentralManager.stop();
    ```
 ## Getting Location Info
-Location response is used to know the position of the user in that particular floorplan. To get location information from Mist SDK implement **MSTCentralManagerIndoorOnlyListener** callbacks in your application. Following callback returns updated location of the device as a point (X,Y) measured in meters from the map origin:
+Location response is used to know the position of the user in that particular floorplan. To get location information from Mist SDK implement **MSTCentralManagerIndoorOnlyListener** callbacks in your application. Following method returns updated location of the device as a point (X,Y) measured in meters from the map origin:
 
 #### Relative coordinates based on top-left origin in meters (x, y)
 ```java
@@ -106,6 +106,8 @@ The current map can be retrieved by maps[0].
 - headingFlag: availability of compass heading
 
 ## Lat/Long coordinate
+To get Lat/Lon information from the SDK, you need to implement **MistLocationAdvanceListener** callbacks in your application. Following method returns the Lat/Lon.        
+
 ```java
 onDRRelativeLocationUpdated(JSONObject drInfo, MSTMap mstMap, Date date)
 ```
