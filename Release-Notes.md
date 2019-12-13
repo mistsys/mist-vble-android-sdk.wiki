@@ -1,6 +1,19 @@
 
 # Current Build
 
+## SDK v2.0.64
+Release Date - 10/24/2019
+
+### Major Updates:
+1. Core SDK with Latest DR 2.0
+
+## SDK v2.0.21
+Release Date - 08/02/2019
+
+### Major Updates: 
+1. Added lat/long callback onDRRelativeLocationUpdated
+
+
 ## SDK v2.0.0
 Release Date - 12/03/2018
 
