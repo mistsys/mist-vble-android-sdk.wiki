@@ -4,7 +4,7 @@ Table Contents:
 [Overview](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#overview)      
 [Requirements](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#requirements)    
 [Integrate MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#integrate-mistsdk)        
-[Initialize SDK](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#initialize-sdk)      
+[Initialize MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#initialize-mistsdk)      
 [Getting Location Info](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#getting-location-info)     
 [Lat/Long coordinate](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#latlong-coordinate)      
 [Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#sample-apps)      
@@ -29,7 +29,7 @@ _Note: If your app is targeting API level 28 (Android 9.0) or above, you must in
 
 ## Integrate MistSDK
 
-Our SDK can be integrated by using one of the following ways:
+MistSDK can be integrated by using one of the following ways in your android app project:       
 
 #### **JCenter (Recommended)**
 Add the following in your app module build.gradle, This will take care of both Mist Core SDK and DR SDK
@@ -55,7 +55,7 @@ flatDir { dirs 'libs'}
 
 For more details please refer to one of the [Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp)
 
-## Initialize SDK
+## Initialize MistSDK
 To initialize Mist SDK you need organization secret and organization id. 
 
 1. Obtain the invitation token from the Mist portal at the following path: Organization -> Mobile SDK. Use the 
