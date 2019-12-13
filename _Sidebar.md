@@ -1,3 +1,4 @@
+### Release Notes
 [Release Notes](Release-notes)
 
 ### Getting Started
@@ -15,4 +16,5 @@
 
 [Maps Supported](Maps-supported)
 
+### FAQs
 [FAQs](FAQs)
