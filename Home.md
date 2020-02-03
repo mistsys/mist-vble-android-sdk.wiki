@@ -35,7 +35,7 @@ MistSDK can be integrated by using one of the following ways in your android app
 Add the following in your app module build.gradle, This will take care of both Mist Core SDK and DR SDK
 
 ```gradle
-implementation 'com.mist:core-sdk:2.0.64’
+implementation 'com.mist:core-sdk:2.0.64'
 ```
 _or_
 
