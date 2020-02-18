@@ -1,6 +1,6 @@
 ### Maps Supported
-* Mist map
-* Jibestream (under development)
+* Mist map (Map type: Jpeg, png, gif)
+* Jibestream
 * Micello
 
 Conversion from Mist coordinates to other maps Jibestream :
