@@ -62,7 +62,7 @@ To initialize Mist SDK you need organization secret and organization id.
    token to obtain the org_id and secret via onReceivedSecret callback:
 
 ```java
-MSTOrgCredentialsManager.enrollDeviceWithToken(this,<Mobile SDK Token>, new MSTOrgCredentialsCallback() {
+MSTOrgCredentialsManager.enrollDeviceWithToken(this,secret, new MSTOrgCredentialsCallback() {
     /**
         * @param orgName   Organization Name for the QR code
         * @param orgID     Organization ID for the QR code
