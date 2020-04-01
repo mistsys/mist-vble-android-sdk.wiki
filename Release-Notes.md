@@ -1,6 +1,16 @@
 
 # Current Build
 
+## SDK v2.0.110    
+Release Date - 04/01/2020
+### Major Updates:       
+**New:**        
+* Upgraded the cipher suite for websocket connection to provide support in Android 10.       
+* SSL Upgrade.   
+  
+**Improvements:**       
+* Minor bug fixes with Android Sensor fusion optimization.           
+
 ## SDK v2.0.64
 Release Date - 10/24/2019
 
