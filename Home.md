@@ -9,7 +9,7 @@ Table Contents:
 [Getting Location Info](https://github.com/mistsys/mist-vble-android-sdk/wiki#getting-location-and-map-info)     
 [Lat/Long coordinate](https://github.com/mistsys/mist-vble-android-sdk/wiki#latlong-coordinate)      
 [Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#sample-apps)      
-[Documentation for MistSDK callbacks](https://github.com/mistsys/mist-vble-android-sdk/wiki#documentation-for-mistsdk-callback)        
+[Documentation for MistSDK callbacks](https://github.com/mistsys/mist-vble-android-sdk/wiki#documentation-for-mistsdk-callbacks)        
 [Release Notes](https://github.com/mistsys/mist-vble-android-sdk/wiki#released-notes)
 
 ## Overview
@@ -31,7 +31,8 @@ MistSDK DR uses dead reckoning approach to calculate user’s current position b
 * Minimum Android SDK: API 21 
 * Target Android SDK: API 28
 * Latest Mist SDK 
-* Mist AP wireless network infrastructure 
+* Mist AP wireless network infrastructure    
+* BLE enabled android device     
 * Access to [Mist Account](https://manage.mist.com/signin.html#!signIn)    
   
 ## App Permissions:
@@ -117,7 +118,7 @@ To initialize Mist SDK you need organization secret and organization id.
         }
     }
    ```
-2. Use the org_id and secret to initialize the MSTCentralManager. To use the location methods, implement the MSTCentralManagerIndoorOnlyListener and MistLocationAdvanceListener. 
+2. Use the org_id and secret to initialize the **MSTCentralManager**. To use the location methods, implement the MSTCentralManagerIndoorOnlyListener and MistLocationAdvanceListener. 
 
 * **MSTCentralManagerIndoorOnlyListener** is used to fetch x, y coordinates, map details, vBeacons list, zone and vBeacon notifications.
 
