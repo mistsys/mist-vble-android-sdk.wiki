@@ -1,31 +1,56 @@
 ## Welcome to the Mist vBLE Android SDK wiki!
 
 Table Contents:         
-[Overview](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#overview)      
-[Requirements](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#requirements)    
-[Integrate MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#integrate-mistsdk)        
-[Initialize MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#initialize-mistsdk)      
-[Getting Location Info](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#getting-location-info)     
-[Lat/Long coordinate](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#latlong-coordinate)      
+[Overview](https://github.com/mistsys/mist-vble-android-sdk/wiki#overview)      
+[Requirements](https://github.com/mistsys/mist-vble-android-sdk/wiki#requirements)    
+[App Permission](https://github.com/mistsys/mist-vble-android-sdk/wiki#app-permissions)       
+[Integrate MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki#integrate-mistsdk)             
+[Initialize MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki#initialize-mistsdk)      
+[Getting Location Info](https://github.com/mistsys/mist-vble-android-sdk/wiki#getting-location-and-map-info)     
+[Lat/Long coordinate](https://github.com/mistsys/mist-vble-android-sdk/wiki#latlong-coordinate)      
 [Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#sample-apps)      
-
+[Documentation for MistSDK callbacks](https://github.com/mistsys/mist-vble-android-sdk/wiki#documentation-for-mistsdk-callback)        
+[Release Notes](https://github.com/mistsys/mist-vble-android-sdk/wiki#released-notes)
 
 ## Overview
-Mist provides indoor blue dot navigation experience with 16 vBLE antenna array in Mist Access Point. This guide will provide detailed information on our Android SDK. It will help you configure application to integrate Mist SDK and initialize location services.      
+Mist provides indoor blue dot navigation experience with 16 vBLE antenna array in Mist Access Point. This guide will provide detailed information on our Android SDK. It will help you configure application to integrate Mist SDK and initialize location services.
+
+MistSDK DR uses dead reckoning approach to calculate user’s current position by using a previous position and advancing that position based on known and estimated speeds over elapsed time. Meaning DR is designed to take all location information available that a user had when connected and work the same as though the client is connected, even when experiencing a disconnect or blimp in the connection.
+
+ Mist android vBLE SDK supports following features:     
+     1. [Zones and vBLE events callbacks](https://github.com/mistsys/mist-vble-android-sdk/wiki/Zones-and-vBLE-push-notification) .    
+     2. [Background Mode](https://github.com/mistsys/mist-vble-android-sdk/wiki/Background-mode) .   
+     3. [App Wake Up](https://github.com/mistsys/mist-vble-android-sdk/wiki/App-Wake-Up) .   
+     4. [Maps Supported](https://github.com/mistsys/mist-vble-android-sdk/wiki/Maps-supported) . 
+
+![](https://cdn.mist.com/wp-content/uploads/How-vBLE-works-1024x505.png)
 
 ## Requirements
 
-* Android Studio: 3.0 or later .   
-* Minimum Android SDK: API 21 .   
-* Target Android SDK: API 27<sup>1<sup>
-* Latest Mist SDK .  
-* Mist AP wireless network infrastructure .  
-* Access to [Mist Account](https://manage.mist.com/signin.html#!signIn) .      
-* This document assumes that reader has basic knowledge of Android development .    
+* Android Studio: 3.0 or later 
+* Minimum Android SDK: API 21 
+* Target Android SDK: API 28
+* Latest Mist SDK 
+* Mist AP wireless network infrastructure 
+* Access to [Mist Account](https://manage.mist.com/signin.html#!signIn)    
   
-
-_Note: If your app is targeting API level 28 (Android 9.0) or above, you must include the following declaration within the <application> element of AndroidManifest.xml._       
- `<uses-library android:name="org.apache.http.legacy" android:required="false" />`
+## App Permissions:
+Mist SDK will require bluetooth and location services to function on your device. Declare the following permission(s) in your application manifest file. For example:
+```
+<manifest ... >
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_GPS" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+  ...
+</manifest>
+```
+ 
 
 ## Integrate MistSDK
 
@@ -35,16 +60,16 @@ MistSDK can be integrated by using one of the following ways in your android app
 Add the following in your app module build.gradle, This will take care of both Mist Core SDK and DR SDK
 
 ```gradle
-implementation 'com.mist:core-sdk:2.0.64'
+implementation 'com.mist:core-sdk:2.0.110'
 ```
 _or_
 
-#### **Manual Adding sdk_framework.aar**
+#### **Manual Adding mistsdk-framework.aar**
 While manually setting up SDK, include both 'Mist Core SDK' and 'DR SDK' in you application project. 
-* Download 'sdk-framework.aar' and 'mist-mobile.aar' from [SDK Releases](https://github.com/mistsys/mist-vble-android-sdk/tree/master/Library) 
+* Download mistsdk-framework.aar' and 'mist-mobile.aar' from [SDK Releases](https://github.com/mistsys/mist-vble-android-sdk/tree/master/Library) 
 * Add following to app/build.gradle in dependencies
 ```gradle
-implementation(name:'sdk_framework', ext:'aar')
+implementation(name:'mistsdk-framework', ext:'aar')
 implementation(name:'mist-mobile', ext:'aar')
 implementation fileTree(include: ['*.jar'], dir: 'libs')
 ```
@@ -52,79 +77,129 @@ In project/build.gradle, add following in repositories
 ```gradle
 flatDir { dirs 'libs'}
 ```
+### Other Set up(Required): 
+If your app is targeting API level 28 (Android 9.0) or above, you must include the following declaration within the element of AndroidManifest.xml.
+```
+<uses-library android:name="org.apache.http.legacy" android:required="false" />
+```
+Add the following in App/build.gradle, to implement the web socket dependencies:
 
+```
+implementation "org.java-websocket:Java-WebSocket:1.4.0"
+
+```
 For more details please refer to one of the [Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp)
 
+
 ## Initialize MistSDK
-To initialize Mist SDK you need organization secret and organization id. 
+To initialize Mist SDK you need organization secret and organization id.
 
-1. Obtain the invitation token from the Mist portal at the following path: Organization -> Mobile SDK. Use the 
-   token to obtain the org_id and secret via onReceivedSecret callback:
+1. Obtain the invitation for Mobile SDK secret(sdktoken) from the Mist portal at the following path: Organization -> Mobile SDK -> secret.        
+   [[Refer FAQs: where can I find my secret key?]](https://www.mist.com/documentation/mist-sdk-faq/)  
+   Use the sdktoken to obtain the org_id and secret via onReceivedSecret callback method from MSTOrgCredentialsManager:
 
-```java
-MSTOrgCredentialsManager.enrollDeviceWithToken(this,secret, new MSTOrgCredentialsCallback() {
-    /**
-        * @param orgName   Organization Name for the QR code
-        * @param orgID     Organization ID for the QR code
-        * @param sdkSecret SDK secret token to be used to connect to Mist
-        * @param error     Error if the information cannot be found
-        */
-    @Override
-    public void onReceivedSecret(String orgName, String orgID, String sdkSecret, String error,String envType) {
-        //
-    }
-});
-```
-2. Use the org_id and secret for starting the SDK and implements the CentralManagerIndoorOnlyListener callbacks:
+  ```java
+   MSTOrgCredentialsManager.enrollDeviceWithToken(mApp.get(), sdkToken, this);
+  ```
+
    ```java
-   MSTCentralManager mstCentralManager = new MSTCentralManager (application, orgID, orgSecret, 
-   mstCentralManagerIndoorOnlyListener);
+    @Override
+    public void onReceivedSecret(String orgName, String orgID, String sdkSecret, String error, String envType) {
+        if (!TextUtils.isEmpty(sdkSecret) && !TextUtils.isEmpty(orgID) && !TextUtils.isEmpty(sdkSecret)) {
+            saveConfig(orgName, orgID, sdkSecret, envType);
+            connect(indoorOnlyListener, this.advanceListener, appMode);
+        } else {
+            if (!Utils.isEmptyString(error)) {
+                if (indoorOnlyListener != null) {
+                    indoorOnlyListener.onMistErrorReceived(error, new Date());
+                }
+            }
+        }
+    }
+   ```
+2. Use the org_id and secret to initialize the MSTCentralManager. To use the location methods, implement the MSTCentralManagerIndoorOnlyListener and MistLocationAdvanceListener. 
+
+* **MSTCentralManagerIndoorOnlyListener** is used to fetch x, y coordinates, map details, vBeacons list, zone and vBeacon notifications.
+
+* **MistLocationAdvanceListener** provides advance callbacks to fetch the Lat/Lon, Speed and direction along with relative x, y coordinate.
+
+   ```java
+     mstCentralManager = new MSTCentralManager(mApp.get(), orgData.getOrgId(), orgData.getSdkSecret());
+     mstCentralManager.setMSTCentralManagerIndoorOnlyListener(indoorOnlyListener);
+     mstCentralManager.setMistLocationAdvanceListener(advanceListener);
    ```
 3. Call start API of MSTCentralManager to start the SDK:
-   ```java
+  ```java
    mstCentralManager.start();
-   ```
+  ```
 4. Call stop on MSTCentralManager to stop receiving callbacks from Mist SDK:
-   ```java
+  ```java
    mstCentralManager.stop();
-   ```
-## Getting Location Info
-Location response is used to know the position of the user in that particular floorplan. To get location information from Mist SDK implement **MSTCentralManagerIndoorOnlyListener** callbacks in your application. Following method returns updated location of the device as a point (X,Y) measured in meters from the map origin:
+  ```
+
+## Getting Location and Map Info:
+* **Map Information:**  Map details such as mapId, mapName, mapImageURL, mapOrigin, width and height are received in onMapUpdated Callback. This method is called to load the new map or update the map while switching floors and sites.
+
+```java
+void onMapUpdated(MSTMap map, Date dateUpdated)
+```
+**MSTMap** object contains following Mist map information:           
+mapName   
+mapId  
+mapImageURL  
+mapType   
+mapOrigin      
+mapScale   
+mapWidth and mapHeight   
+ppm (pixel per meter)     
+
+* **Location Information:** Location response is used to know the position of the user in that particular floorplan. To get location information from Mist SDK implement MSTCentralManagerIndoorOnlyListener callbacks in your application. Following method returns updated location of the device as an MSTPoint object (X, Y) measured in meters from the map origin:
 
 #### Relative coordinates based on top-left origin in meters (x, y)
 ```java
-onRelativeLocationUpdated(MSTPoint relativeLocation, MSTMap[] maps, Date dateUpdated)
+void onRelativeLocationUpdated(MSTPoint var1, MSTMap[] var2, Date var3);
 ```
 
-The current map can be retrieved by maps[0].
-
-**relativeLocation** object contains the following user information:
+**MSTPoint** object contains the following user information:
 - x, y: user location
-- hasMotion: is the user in motion ,
+- hasMotion: is the user in motion,
 - mstPointType: type Cloud, 
 - latency: latency in the network,
 - heading: compass heading,
 - headingFlag: availability of compass heading
 
 ## Lat/Long coordinate
-To get Lat/Lon information along with x/y from the SDK, you need to implement **MistLocationAdvanceListener** callbacks in your application. Following method returns the Lat/Lon.        
+To get Lat/Lon information along with x/y from the SDK, you need to implement **MistLocationAdvanceListener** callbacks in your application. Following method returns the Lat/Lon.
 
-```java
-onDRRelativeLocationUpdated(JSONObject drInfo, MSTMap mstMap, Date date)
+```
+void onDRRelativeLocationUpdated(JSONObject var1, MSTMap var2, Date var3);
 ```
 The latitude and longitude coordinate can be found inside the JSONObject.
+
 ```json
 {
   "Raw": {
+    "Heading": -180,
     "Lat": 36.562600,
     "Lon": -118.957490,
+    "Speed": 1.152899
   },
   "Snapped": {
+    "Heading": -180,
     "Lat": 36.562600,
     "Lon": -118.957490,
+    "Speed": 1.152899
+    
   }
 }
 ```
 
 ## Sample Apps
-For more detail, you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp)
+For more detail, you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp).       
+
+
+## Documentation for MistSDK callbacks   
+For more callback related information refer [Mist SDK callbacks page](https://github.com/mistsys/mist-vble-android-sdk/wiki/Other-callbacks) .   
+
+## Released Notes  
+  Check what's new in the [release notes](https://github.com/mistsys/mist-vble-android-sdk/wiki/Release-notes)
