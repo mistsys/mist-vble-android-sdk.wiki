@@ -5,8 +5,9 @@ Table Contents:
 [Requirements](https://github.com/mistsys/mist-vble-android-sdk/wiki#requirements)    
 [App Permission](https://github.com/mistsys/mist-vble-android-sdk/wiki#app-permissions)       
 [Integrate MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki#integrate-mistsdk)             
-[Initialize MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki#initialize-mistsdk)      
-[Getting Location Info](https://github.com/mistsys/mist-vble-android-sdk/wiki#getting-location-and-map-info)     
+[Initialize MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki#initialize-mistsdk)         
+[Getting Map Info](https://github.com/mistsys/mist-vble-android-sdk/wiki#getting-map-info)       
+[Getting Location Info](https://github.com/mistsys/mist-vble-android-sdk/wiki#getting-location-info)     
 [Lat/Long coordinate](https://github.com/mistsys/mist-vble-android-sdk/wiki#latlong-coordinate)      
 [Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#sample-apps)      
 [Documentation for MistSDK callbacks](https://github.com/mistsys/mist-vble-android-sdk/wiki#documentation-for-mistsdk-callbacks)        
@@ -138,7 +139,7 @@ To initialize Mist SDK you need organization secret and organization id.
    mstCentralManager.stop();
   ```
 
-## Getting Location and Map Info:
+## Getting Map Info:
 * **Map Information:**  Map details such as mapId, mapName, mapImageURL, mapOrigin, width and height are received in onMapUpdated Callback. This method is called to load the new map or update the map while switching floors and sites.
 
 ```java
@@ -154,12 +155,23 @@ mapScale
 mapWidth and mapHeight   
 ppm (pixel per meter)     
 
-* **Location Information:** Location response is used to know the position of the user in that particular floorplan. To get location information from Mist SDK implement MSTCentralManagerIndoorOnlyListener callbacks in your application. Following method returns updated location of the device as an MSTPoint object (X, Y) measured in meters from the map origin:
+## Getting Location info: 
+Location response is used to know the position of the user in that particular floorplan. It is mostly represented as a blue-dot on the map.        
+
+To get location information from Mist SDK implement **MSTCentralManagerIndoorOnlyListener** interface. Following method returns updated location of the device as an MSTPoint object (X, Y) measured in meters from the map origin:
 
 #### Relative coordinates based on top-left origin in meters (x, y)
 ```java
 void onRelativeLocationUpdated(MSTPoint var1, MSTMap[] var2, Date var3);
-```
+```   
+
+To get a snapped location estimate from Mist SDK implement **MistLocationAdvanceListener** interface. Following method returns the updated snapped location estimate of the device as an MSTPoint object (X, Y) measured in meters from the map origin:     
+
+#### DR Snapped coordinates based on top-left origin in meters (x, y)
+```java
+void onDRSnappedLocationUpdated(final MSTPoint var1, final MSTMap var2, Date var3);
+```    
+> We recommend using onDRSnappedLocationUpdated to get better location accuracy.
 
 **MSTPoint** object contains the following user information:
 - x, y: user location
