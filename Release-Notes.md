@@ -3,7 +3,7 @@
 
 ## SDK v2.1.29     
 Release Date - 03/29/2021
-### Major Updates Android:
+### Major Updates:
 **New:**
 * Support to enroll Org on Google Cloud Environment, in addition to AWS.      
 
