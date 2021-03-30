@@ -28,9 +28,9 @@ MistSDK DR uses dead reckoning approach to calculate user’s current position b
 
 ## Requirements
 
-* Android Studio: 3.0 or later 
-* Minimum Android SDK: API 21 
-* Target Android SDK: API 28
+* Android Studio: 4.0 or later 
+* Minimum Android SDK: API 26 
+* Target Android SDK: API 29
 * Latest Mist SDK 
 * Mist AP wireless network infrastructure    
 * BLE enabled android device     
@@ -62,7 +62,7 @@ MistSDK can be integrated by using one of the following ways in your android app
 Add the following in your app module build.gradle, This will take care of both Mist Core SDK and DR SDK
 
 ```gradle
-implementation 'com.mist:core-sdk:2.0.110'
+implementation 'com.mist:core-sdk:2.1.29'
 ```
 _or_
 
@@ -71,7 +71,7 @@ While manually setting up SDK, include both 'Mist Core SDK' and 'DR SDK' in you 
 * Download mistsdk-framework.aar' and 'mist-mobile.aar' from [SDK Releases](https://github.com/mistsys/mist-vble-android-sdk/tree/master/Library) 
 * Add following to app/build.gradle in dependencies
 ```gradle
-implementation(name:'mistsdk-framework', ext:'aar')
+implementation(name:'mist-framework', ext:'aar')
 implementation(name:'mist-mobile', ext:'aar')
 implementation fileTree(include: ['*.jar'], dir: 'libs')
 ```
@@ -80,7 +80,7 @@ In project/build.gradle, add following in repositories
 flatDir { dirs 'libs'}
 ```
 ### Other Set up(Required): 
-If your app is targeting API level 28 (Android 9.0) or above, you must include the following declaration within the element of AndroidManifest.xml.
+For API level 28 (Android 9.0) or above, you must include the following declaration within the element of AndroidManifest.xml.
 ```
 <uses-library android:name="org.apache.http.legacy" android:required="false" />
 ```
@@ -130,14 +130,26 @@ To initialize Mist SDK you need organization secret and organization id.
      mstCentralManager.setMSTCentralManagerIndoorOnlyListener(indoorOnlyListener);
      mstCentralManager.setMistLocationAdvanceListener(advanceListener);
    ```
-3. Call start API of MSTCentralManager to start the SDK:
-  ```java
+
+3. **Set Cloud Environment**  - The environment is identified based on the first char of the Mobile SDK secret obtained from the Mist UI Portal. If your Org is in environment such as EU or GCP, the Mobile SDK secret should start with 'E' or 'G' respectively. By default, envType is set to 'Production' by the SDK.   
+* [AWS Prod (P)](https://manage.mist.com/signin.html#!signin): envType = "Production".  
+* [AWS EU (E)](https://manage.eu.mist.com/signin.html#!signin):   envType = "EU".  
+* [GCP Prod (G)](https://manage.gc1.mist.com/signin.html#!signIn):  envType = "GCP-Production"
+
+
+   ```
+    mstCentralManager.setEnvironment(envType);
+    ```        
+
+ 
+4. Call start API of MSTCentralManager to start the SDK:
+   ```java
    mstCentralManager.start();
-  ```
-4. Call stop on MSTCentralManager to stop receiving callbacks from Mist SDK:
-  ```java
+   ```
+5. Call stop on MSTCentralManager to stop receiving callbacks from Mist SDK:
+   ```java
    mstCentralManager.stop();
-  ```
+   ```
 
 ## Getting Map Info:
 * **Map Information:**  Map details such as mapId, mapName, mapImageURL, mapOrigin, width and height are received in onMapUpdated Callback. This method is called to load the new map or update the map while switching floors and sites.
@@ -165,9 +177,9 @@ To get location information from Mist SDK implement **MSTCentralManagerIndoorOnl
 void onRelativeLocationUpdated(MSTPoint var1, MSTMap[] var2, Date var3);
 ```   
 
-To get a snapped location estimate from Mist SDK implement **MistLocationAdvanceListener** interface. Following method returns the updated snapped location estimate of the device as an MSTPoint object (X, Y) measured in meters from the map origin:     
+To get a snapped location estimate from Mist SDK implement **MistLocationAdvanceListener** interface. The following method returns the updated snapped location estimate of the device as an MSTPoint object (X, Y) measured in meters from the map origin:     
 
-#### DR Snapped coordinates based on top-left origin in meters (x, y)
+#### DR Snapped coordinates based on top-left origin in meters (x, y) - (Recommended)
 ```java
 void onDRSnappedLocationUpdated(final MSTPoint var1, final MSTMap var2, Date var3);
 ```    
