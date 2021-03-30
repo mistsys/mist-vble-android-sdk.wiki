@@ -1,6 +1,17 @@
 
 # Current Build
 
+## SDK v2.1.29     
+Release Date - 03/29/2021
+### Major Updates Android:
+**New:**
+* Support to enroll Org on Google Cloud Environment, in addition to AWS.      
+
+**Improvements:**  
+* Enhancements in SDK to improve the location and direction accuracy based on-device sensor data.     
+* Minor bug fixes.    
+
+
 ## SDK v2.0.110    
 Release Date - 04/01/2020
 ### Major Updates:       
