@@ -52,14 +52,19 @@ Mist SDK will require bluetooth and location services to function on your device
   ...
 </manifest>
 ```
- 
+ To compile version 31 or above, add the following additional permissions in the manifest file.
+```
+<uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+```
 
 ## Integrate MistSDK
 
 MistSDK can be integrated by using one of the following ways in your android app project:       
 
 #### **JCenter (Recommended)**
-Add the following in your app module build.gradle, This will take care of both Mist Core SDK and DR SDK
+Add the following to your app module build.gradle, This will take care of both Mist Core SDK and DR SDK
 
 ```gradle
 implementation 'com.mist:core-sdk:2.1.29'
@@ -68,7 +73,7 @@ _or_
 
 #### **Manual Adding mistsdk-framework.aar**
 While manually setting up SDK, include both 'Mist Core SDK' and 'DR SDK' in you application project. 
-* Download mistsdk-framework.aar' and 'mist-mobile.aar' from [SDK Releases](https://github.com/mistsys/mist-vble-android-sdk/tree/master/Library) 
+* Download mist-framework.aar' and 'mist-mobile.aar' from [SDK Releases](https://github.com/mistsys/mist-vble-android-sdk/tree/master/Library) 
 * Add following to app/build.gradle in dependencies
 ```gradle
 implementation(name:'mist-framework', ext:'aar')
@@ -132,9 +137,9 @@ To initialize Mist SDK you need organization secret and organization id.
    ```
 
 3. **Set Cloud Environment**  - The environment is identified based on the first char of the Mobile SDK secret obtained from the Mist UI Portal. If your Org is in environment such as EU or GCP, the Mobile SDK secret should start with 'E' or 'G' respectively. By default, envType is set to 'Production' by the SDK.   
-* [AWS Prod (P)](https://manage.mist.com/signin.html#!signin): envType = "Production".  
-* [AWS EU (E)](https://manage.eu.mist.com/signin.html#!signin):   envType = "EU".  
-* [GCP Prod (G)](https://manage.gc1.mist.com/signin.html#!signIn):  envType = "GCP-Production"
+* [Global 1 (P)](https://manage.mist.com/signin.html#!signin): envType = "Production".  
+* [Europe 1 (E)](https://manage.eu.mist.com/signin.html#!signin):   envType = "EU".  
+* [Global 2 (G)](https://manage.gc1.mist.com/signin.html#!signIn):  envType = "GCP-Production"
 
 
    ```
