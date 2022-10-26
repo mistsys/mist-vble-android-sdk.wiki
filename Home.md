@@ -8,7 +8,8 @@ Table Contents:
 [Initialize MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki#initialize-mistsdk)         
 [Getting Map Info](https://github.com/mistsys/mist-vble-android-sdk/wiki#getting-map-info)       
 [Getting Location Info](https://github.com/mistsys/mist-vble-android-sdk/wiki#getting-location-info)     
-[Lat/Long coordinate](https://github.com/mistsys/mist-vble-android-sdk/wiki#latlong-coordinate)      
+[Lat/Long coordinate](https://github.com/mistsys/mist-vble-android-sdk/wiki#latlong-coordinate)        
+[Error Handling](https://github.com/mistsys/mist-vble-android-sdk/wiki#error-handling)     
 [Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#sample-apps)      
 [Documentation for MistSDK callbacks](https://github.com/mistsys/mist-vble-android-sdk/wiki#documentation-for-mistsdk-callbacks)        
 [Release Notes](https://github.com/mistsys/mist-vble-android-sdk/wiki#released-notes)
@@ -201,7 +202,7 @@ void onDRSnappedLocationUpdated(final MSTPoint var1, final MSTMap var2, Date var
 ## Lat/Long coordinate
 To get Lat/Lon information along with x/y from the SDK, you need to implement **MistLocationAdvanceListener** callbacks in your application. Following method returns the Lat/Lon.
 
-```
+```java
 void onDRRelativeLocationUpdated(JSONObject var1, MSTMap var2, Date var3);
 ```
 The latitude and longitude coordinate can be found inside the JSONObject.
@@ -222,6 +223,31 @@ The latitude and longitude coordinate can be found inside the JSONObject.
     
   }
 }
+```
+
+## Error handling   
+Now if there is Auth failure in SDK, it will stop the SDK and inform the App via the following callback.  
+```java
+  public void didErrorOccurWithType(ErrorType errorType, String details)
+```
+
+### ErrorType
+· `ErrorTypeAuthFailure`:  will return when MSTCentralManager uses an incorrect or expired secret for initialization. This secrets will be refreshed after every 30 days. The App Developer must implement the ErrorHandling callback to re-enroll the device once the existing token has expired.
+
+· `ErrorTypeServerOverloaded`: will return when backoff is triggered due to server overload. SDK will pause for a given amount of time before retrying to connect.  
+· `ErrorTypeNoBeaconsDetected` : will return when device is not in BLE Proximity.    
+
+
+> No action is required from the Mobile App in case of “ErrorTypeServerOverloaded”
+
+```java
+
+ public void didErrorOccurWithType(ErrorType errorType, String details) {
+        Log.e(TAG, details);
+        if (errorType == ErrorType.ErrorTypeAuthFailure) {
+            //Re-enroll device on expiration or invalid token
+        }
+ }
 ```
 
 ## Sample Apps
