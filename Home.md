@@ -10,6 +10,7 @@ Table Contents:
 [Getting Location Info](https://github.com/mistsys/mist-vble-android-sdk/wiki#getting-location-info)     
 [Lat/Long coordinate](https://github.com/mistsys/mist-vble-android-sdk/wiki#latlong-coordinate)        
 [Error Handling](https://github.com/mistsys/mist-vble-android-sdk/wiki#error-handling)     
+[Save SDK Client Name](https://github.com/mistsys/mist-vble-android-sdk/wiki#save-sdk-client-name)     
 [Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#sample-apps)      
 [Documentation for MistSDK callbacks](https://github.com/mistsys/mist-vble-android-sdk/wiki#documentation-for-mistsdk-callbacks)        
 [Release Notes](https://github.com/mistsys/mist-vble-android-sdk/wiki#released-notes)
@@ -249,6 +250,17 @@ Now if there is Auth failure in SDK, it will stop the SDK and inform the App via
         }
  }
 ```
+## Save SDK client name 
+You can update the app client name from the app using mstcentralManagerObj.saveClientInformation(). You should add the saveclientInfo once the Mist Listeners' callback response starts coming in. By default client name is Anonymous.              
+Key: ‘name’        
+Value: ‘App-client-name’         
+```
+//java
+self.manager?.saveClientInformation("name":"Mist-Appclient-Android")
+```
+
+
+
 
 ## Sample Apps
 For more detail, you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp).       
