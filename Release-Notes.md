@@ -1,6 +1,12 @@
 
 # Current Build
 
+## SDK 3.0.3     
+### Major Updates:
+**New:**
+
+In this version, we are introducing a new simpler, and easier way to integrate our location SDK into your application. Implementation requires less steps and less code to accomplish. Please see our updated integration guide [here](https://github.com/mistsys/mist-vble-android-sdk/wiki)
+
 ## SDK v2.1.29     
 Release Date - 03/29/2021
 ### Major Updates:
