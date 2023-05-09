@@ -85,7 +85,7 @@ Add `import com.mist.android.*;` to get started.
 
 ## Installation - Manually using the framework
 While manually setting up the SDK, we should include both the "Mist Core SDK" and the "DR SDK" in your application project.
-* Download 'mist-framework.aar' and 'mist-mobile.aar' from [SDK Releases](https://github.com/mistsys/mist-vble-android-sdk/tree/master/Library)
+* Download 'mist-framework.aar' and 'mist-mobile.aar' from [SDK Releases](https://github.com/mistsys/mist-vble-android-sdk/tree/master/Framework)
 * Add the following to app/build.gradle in dependencies:
 
    ```groovy
