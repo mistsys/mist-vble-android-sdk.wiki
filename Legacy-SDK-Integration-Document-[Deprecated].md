@@ -1,19 +1,19 @@
 ## Welcome to the Mist vBLE Android SDK wiki!
 
 Table Contents:         
-[Overview](https://github.com/mistsys/mist-vble-android-sdk/wiki#overview)      
-[Requirements](https://github.com/mistsys/mist-vble-android-sdk/wiki#requirements)    
-[App Permission](https://github.com/mistsys/mist-vble-android-sdk/wiki#app-permissions)       
-[Integrate MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki#integrate-mistsdk)             
-[Initialize MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki#initialize-mistsdk)         
-[Getting Map Info](https://github.com/mistsys/mist-vble-android-sdk/wiki#getting-map-info)       
-[Getting Location Info](https://github.com/mistsys/mist-vble-android-sdk/wiki#getting-location-info)     
-[Lat/Long coordinate](https://github.com/mistsys/mist-vble-android-sdk/wiki#latlong-coordinate)        
-[Error Handling](https://github.com/mistsys/mist-vble-android-sdk/wiki#error-handling)     
-[Save SDK Client Name](https://github.com/mistsys/mist-vble-android-sdk/wiki#save-sdk-client-name)     
-[Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/wiki/Home#sample-apps)      
-[Documentation for MistSDK callbacks](https://github.com/mistsys/mist-vble-android-sdk/wiki#documentation-for-mistsdk-callbacks)        
-[Release Notes](https://github.com/mistsys/mist-vble-android-sdk/wiki#released-notes)
+[Overview](https://github.com/mistsys/mist-vble-android-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#overview)      
+[Requirements](https://github.com/mistsys/mist-vble-android-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#requirements)    
+[App Permission](https://github.com/mistsys/mist-vble-android-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#app-permissions)       
+[Integrate MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#integrate-mistsdk)             
+[Initialize MistSDK](https://github.com/mistsys/mist-vble-android-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#initialize-mistsdk)         
+[Getting Map Info](https://github.com/mistsys/mist-vble-android-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#getting-map-info)       
+[Getting Location Info](https://github.com/mistsys/mist-vble-android-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#getting-location-info)     
+[Lat/Long coordinate](https://github.com/mistsys/mist-vble-android-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#latlong-coordinate)        
+[Error Handling](https://github.com/mistsys/mist-vble-android-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#error-handling)     
+[Save SDK Client Name](https://github.com/mistsys/mist-vble-android-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#save-sdk-client-name)     
+[Sample Apps](https://github.com/mistsys/mist-vble-android-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#sample-apps)      
+[Documentation for MistSDK callbacks](https://github.com/mistsys/mist-vble-android-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#documentation-for-mistsdk-callbacks)        
+[Release Notes](https://github.com/mistsys/mist-vble-android-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#released-notes)
 
 ## Overview
 Mist provides indoor blue dot navigation experience with 16 vBLE antenna array in Mist Access Point. This guide will provide detailed information on our Android SDK. It will help you configure application to integrate Mist SDK and initialize location services.
