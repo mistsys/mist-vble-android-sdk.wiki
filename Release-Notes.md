@@ -1,6 +1,14 @@
 
 # Current Build
 
+## SDK v4.0.0     
+Release Date - 04/30/2024
+### Major Updates:
+* New Revamped SDK using Kotlin
+* Improved memory management, smaller footprint and more efficient location processing.
+* Support for Canary
+* Support for UK   
+
 ## SDK 3.0.3     
 ### Major Updates:
 **New:**
