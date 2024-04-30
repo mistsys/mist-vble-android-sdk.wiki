@@ -1,17 +1,17 @@
 <h1> Welcome to the Mist Android Location SDK Integration Guide! </h1>
 
 ## Table of Contents:     
-1. [Introduction](#Introduction)   
+1. [Introduction]()   
 2. [System requirements](#system-requirements)   
 3. [Installation](#installation)
     - [Installation using Maven Central](#installation-using-maven-central)  
     - [Installation - Manually using the framework](#installation-using-maven-central)
 4. [Concepts](#concepts)
     1. [App Permissions](#app-permissions)
-    1. [Mobile SDK Token](#access-token)
+    1. [Mobile SDK Token]()
     1. [Floor Plan](#floor-plan---mistmap)
-    1. [Position Access Points](#positioning-of-ap)
-    1. [WayFinding Paths](#the-path-towards-the-floor-plan---for-wayfinding-use-case)
+    1. [Position Access Points]()
+    1. [WayFinding Paths]()
     1. [Virtual Beacon](#virtual-beacons)
     1. [Zones](#zones)
     1. [App Wakeup](#app-wakeup)                 
@@ -78,7 +78,7 @@ pluginManagement {
 And add the following to your app module build.gradle, this will take care of both the Mist Core SDK and the DR SDK.
 
 ```groovy
-implementation 'com.mist:core-sdk:3.0.3'
+implementation 'com.mist:core-sdk:4.0.0'
 ```
 Add `import com.mist.android.*;` to get started.
 
@@ -89,9 +89,8 @@ While manually setting up the SDK, you should include both the "Mist Core SDK" a
 * Add the following to app/build.gradle in dependencies:
 
    ```groovy
-   implementation(name:'mist-framework', ext:'aar')
-   implementation(name:'mist-mobile', ext:'aar')
-   implementation fileTree(include: ['*.jar'], dir: 'libs')
+   implementation files('libs/core-sdk.aar')
+   api fileTree(include: ['*.jar'], dir: 'libs')
    ```
 * In project/build.gradle, add the following in repositories: 
 
@@ -270,22 +269,14 @@ In Android, we are using ALTBeacon to achieve AppWakeup.
     import com.mist.android.MapsListCallback 
     import com.mist.android.ZoneCallback 
     import com.mist.android.VirtualBeaconCallback 
-    import com.mist.android.ClientInformationCallback 
+    import com.mist.android.ClientInformationCallback
+    import com.mist.android.external.config.LogLevel
+    import com.mist.android.external.config.MistCallbacks
+    import com.mist.android.external.config.MistConfiguration
     ```
     
-2. Create and initialize the SDK with the Mobile SDK token that you get through the token creation process.
 
-    _Java_:
-    ```java 
-    private IndoorLocationManager indoorLocationManager; 
-    //in between statements 
-    indoorLocationManager = IndoorLocationManager.getInstance(this, "Access Token>"); 
-    ```
-    _Kotlin_:
-    ```kotlin
-    private var indoorLocationManager : IndoorLocationManager = IndoorLocationManager.getInstance(this,"<Access Token>") 
-    ```
-3. Implement the current class with the IndoorLocationCallback interface. 
+2. Implement the current class with the IndoorLocationCallback interface. 
    
     _Java_:
     ```java 
@@ -299,16 +290,89 @@ In Android, we are using ALTBeacon to achieve AppWakeup.
       //
     } 
     ```
-4. Override all the required methods as stated in the IndoorLocationCallback so that the app will compile without any issues. 
-5. Start the location SDK. 
+3.  Override all the required methods as stated in the IndoorLocationCallback so that the app will compile without any issues. 
+4.  Create and initialize the SDK with the Mobile SDK token that you get through the token creation process.
     
     _Java_:
     ```java 
-    indoorLocationManager.start(this);  
+    private IndoorLocationManager indoorLocationManager = IndoorLocationManager.INSTANCE;
+    //in between statements 
+    MistCallbacks mistCallbacks = new MistCallbacks() ;                                                           
+    mistCallbacks.setIndoorLocationCallback(indoorLocationCallback);
+    
+    MistConfiguration mistConfiguration = new MistConfiguration(
+           contextWeakReference.get(),
+           <Access Token>,
+           <Client_UUID>,                                                            
+           LogLevel.INFO,
+           true,
+           BatteryUsage.HIGH_BATTERY_USAGE_HIGH_ACCURACY
+    );
+    
+    indoorLocationManager.setMistCallbacks(mistCallbacks);
     ```
     _Kotlin_:
     ```kotlin
-    indoorLocationManager.start(this) 
+    private var indoorLocationManager =  IndoorLocationManager
+    //in between statements 
+    val mistCallbacks = MistCallbacks(
+            indoorLocationCallback = indoorLocationCallback
+    )
+
+    val mistConfiguration = MistConfiguration(
+            context = this,
+            token = <Access Token>
+    )
+
+    indoorLocationManager.mistCallbacks = mistCallbacks 
+    ```
+
+    * Users can specify the required Log levels and Battery usage types in the mistConfiguration constructor. This is optional in Kotlin.
+
+      <ins>Example:</ins>
+      
+      _Kotlin_:
+      ```kotlin
+      val mistConfiguration = MistConfiguration(
+            context = this,
+            token = <Access Token>,
+            enableLog = true,
+            logLevel = LogLevel.INFO,
+            batteryUsage = BatteryUsage.MEDIUM_BATTERY_USAGE_MEDIUM_ACCURACY
+      )
+      ```
+      
+      **<ins>Log levels:</ins>**<br></br>
+      The names of the different Log levels and their description are given below.
+      
+      | logLevel     | Description                                          |
+      | ------------ | ---------------------------------------------------- |
+      | DEBUG        | The DEBUG log level should be used for information that may be needed for diagnosing issues and troubleshooting or when running application in the test environment for the purpose of making sure everything is running correctly. |
+      | INFO         | The standard log level indicating that something happened, the application entered a certain state.|
+      | ERROR        | The log level that should be used when the application hits an issue preventing one or more functionalities from properly functioning.|
+      | WARNING      | The log level that indicates that something unexpected happened in the application, a problem, or a situation that might disturb one of the processes.|
+      | VERSBOSE     | Very detailed information, intended only for development.|
+
+
+      **<ins>BatteryUsage types:</ins>**<br></br>
+      The names of the different Battery Usage types and their description are given below.
+      
+      | batteryUsage                          | Description                                                      |
+      | --------------------------------------| ---------------------------------------------------------------- |
+      | LOW_BATTERY_USAGE_LOW_ACCURACY        | It consumes low battery power and gives the low accuracy.        |
+      | MEDIUM_BATTERY_USAGE_MEDIUM_ACCURACY  | It uses moderate batery consumption and gives medium accuracy.   | 
+      | HIGH_BATTERY_USAGE_HIGH_ACCURACY      | It uses high battery conumption and also gives the high accuracy.|
+
+      
+5. Start the location SDK. 
+    
+    _Java_:
+    ```java
+    indoorLocationManager.start(mistConfiguration);  
+    ```
+    _Kotlin_:
+    ```kotlin
+    indoorLocationManager.start(mistConfiguration) 
     ```
 
 6. Once we have taken all the above steps, we will be able to get all the required information in the respective callbacks. 
@@ -324,16 +388,19 @@ In Android, we are using ALTBeacon to achieve AppWakeup.
     
 8. Let's go through all of the callbacks in detail.
 <br><br>
-#### IndoorLocationCallback
+### IndoorLocationCallback
 <u> Required methods to be overridden. </u>
       
       void onRelativeLocationUpdated(MistPoint relativeLocation) 
       void onMapUpdated(MistMap map)
-      void onError(ErrorType errorType, String errorMessage)
   
 <u>The optional method can be overridden on a need basis.</u>
-      
-       default void onReceivedOrgInfo(String tokenName, String orgID)  
+
+       void onError(error: ErrorType, message: String)
+       void onReceivedOrgInfo(String tokenName, String orgID)
+       void onConnectionStatus(connectionStatus: ConnectionStatus)
+       void onReceiveEvent(event : MistEvent)
+       
 
 <u>onRelativeLocationUpdated</u>
 
@@ -360,14 +427,14 @@ The main purpose of this method is to provide _a relativeLocation_ of type _Mist
 _Java_:
 ```java 
 @Override 
-public void onRelativeLocationUpdated(MistPoint relativeLocation) { 
-   Log.d("", "relativeLocation" + relativeLocation.toString()); 
+public void onRelativeLocationUpdated(@NonNull MistPoint relativeLocation) { 
+   Log.d("onRelativeLocationUpdated", "relativeLocation" + relativeLocation.toString()); 
 } 
 ```
 _Kotlin_:
 ```kotlin
  override fun onRelativeLocationUpdated(relativeLocation: MistPoint?) { 
-   Log.d("", "relative location" + relativeLocation.toString()) 
+   Log.d("onRelativeLocationUpdated", "relative location" + relativeLocation.toString()) 
 } 
 ```
 
@@ -481,14 +548,14 @@ _Kotlin_:
 _Java_:
 ```java 
 @Override 
-public void onMapUpdated(MistMap map) { 
-   Log.d("", "current map detail" + map.toString()); 
+public void onMapUpdated(@NonNull MistMap map) { 
+   Log.d("onMapUpdated", "current map detail" + map.toString()); 
 } 
 ```
 _Kotlin_:
 ```kotlin
 override fun onMapUpdated(map: MistMap?) { 
-   Log.d("", "current map detail" + map.toString()) 
+   Log.d("onMapUpdated", "current map detail" + map.toString()) 
 } 
 ```
 
@@ -522,17 +589,17 @@ This method will get called if the SDK faces any error rather than getting any p
 _Java_:
 ```java
 @Override 
-public void onError(ErrorType errorType, String errorMessage) { 
+public void onError(@NonNull ErrorType error, @NonNull String message) { 
   // Handle the Error cases here 
-   Log.d("", "Error Type" + errorType.toString()+ "And Error message is :" + errorMessage); 
+   Log.d("onError", "Error Type" + error.toString()+ "And Error message is :" + message); 
 } 
 ```
 _Kotlin_:
 
 ```kotlin
-override fun onError(errorType: ErrorType?, errorMessage: String?) { 
+override fun onError(error: ErrorType?, message: String?) { 
    // Handle the Error cases here 
-   Log.d("", "Error Type" + errorType.toString() + "And Error message is :" + errorMessage) 
+   Log.d("onError", "Error Type" + error.toString() + "And Error message is :" + message) 
 } 
 ```
 
@@ -549,9 +616,9 @@ _Java_:
 
 ```java 
 @Override 
-public void onReceivedOrgInfo(String tokenName, String orgID) { 
+public void onReceivedOrgInfo(@NonNull String tokenName, @NonNull String orgID) { 
    IndoorLocationCallback.super.onReceivedOrgInfo(tokenName, orgID); 
-   Log.d("", "Token Name" + tokenName + "And Org ID :" + orgID); 
+   Log.d("onReceivedOrgInfo", "Token Name" + tokenName + "And Org ID :" + orgID); 
 } 
 ```
 _Kotlin_:
@@ -559,11 +626,137 @@ _Kotlin_:
 ```kotlin
 override fun onReceivedOrgInfo(tokenName: String?, orgID: String?) { 
    super.onReceivedOrgInfo(tokenName, orgID) 
-   Log.d("", "Token Name" + tokenName + "And Org ID :" + orgID) 
+   Log.d("onReceivedOrgInfo", "Token Name" + tokenName + "And Org ID :" + orgID) 
 } 
 ```
 
-##### <u>ZoneCallback.</u>
+<u>onConnectionStatus</u>
+
+This method will get called if the SDK is successfully connected. It will give the value connectionStatus of type **ConnectionStatus** Enum.
+
+<u>Example:</u>
+
+_Java_:
+
+```java 
+@Override 
+public void onConnectionStatus(@NonNull ConnectionStatus connectionStatus) {
+   Log.d("onConnectionStatus",connectionStatus.toString());
+}
+```
+
+_Kotlin_:
+
+```kotlin
+override fun onConnectionStatus(connectionStatus: ConnectionStatus) {
+   Log.d("onConnectionStatus", connectionStatus.toString())
+}
+```
+
+<u>onReceiveEvent</u>
+
+In this method, user can call all the methods of IndoorLocationCallback, ZoneCallback, MapsListCallback, VirtualBeaconCallback, ClientInformationCallback. Instead of overidden all methods for a specific callback, user can use required methods.
+
+<u>Example:</u>
+
+_Java_:
+
+```java
+@Override
+public void onReceiveEvent(@NonNull MistEvent event) {
+   if(event instanceof OnReceivedClientInfo){
+      Log.d("OnReceivedClientInfo", "Client " + ((OnReceivedClientInfo) event).getClient());
+   }
+   else if (event instanceof OnMapUpdate){
+      Log.d("OnMapUpdate", "current map detail" + ((OnMapUpdate) event).getMap());
+   }
+   else if (event instanceof OnRelativeLocationUpdate){
+      Log.d("OnRelativeLocationUpdate", "relativeLocation" + ((OnRelativeLocationUpdate) event).getPoint());
+   }
+   else if (event instanceof onReceivedOrgInfo){
+      Log.d("onReceivedOrgInfo", "Token Name" + ((onReceivedOrgInfo) event).getTokenName() + "And org ID :" + ((onReceivedOrgInfo) event).getOrgID());
+   }
+   else if (event instanceof OnError){
+      Log.d("OnError", "Error type " + ((OnError) event).getError());
+   }
+   else if(event instanceof OnMessage){
+      Log.d("OnMessage", "sdk status" + ((OnMessage) event).getMessage());
+   }
+   else if (event instanceof OnReceivedAllMaps){
+      for (MistMap map : ((OnReceivedAllMaps) event).getMaps()){
+         Log.d("Map Name", map.toString());
+      }
+   }
+   else if (event instanceof OnEnterZone){
+      Log.d("OnEnterZone", "region " + ((OnEnterZone) event).getZone());
+   }
+   else if (event instanceof OnExitZone){
+      Log.d("OnExitZone", "region " + ((OnExitZone) event).getZone());
+   }
+   else if (event instanceof OnUpdateVirtualBeaconList) {
+      if(((OnUpdateVirtualBeaconList) event).getVirtualBeacons()!=null){
+         for(MistVirtualBeacon vbeacon : ((OnUpdateVirtualBeaconList) event).getVirtualBeacons()){
+            Log.d("OnUpdateVirtualBeaconList", vbeacon.toString());
+         }
+      }
+   }
+   else if (event instanceof OnRangeVirtualBeacon){
+      Log.d("OnRangeVirtualBeacon", "ranging beacon " + ((OnRangeVirtualBeacon) event).getVirtualBeacon());
+   }
+}
+```
+
+_Kotlin_:
+
+```kotlin
+override fun onReceiveEvent(event: MistEvent) {
+   when(event){
+      is MistEvent.OnReceivedClientInfo ->{
+         Log.d("OnReceivedClientInfo", "Client:" + event.client.toString())
+      }
+      is MistEvent.OnMapUpdate -> {
+         Log.d("OnMapUpdate", "current map detail" + event.map.toString())
+      }
+      is MistEvent.OnRelativeLocationUpdate -> {
+         Log.d("OnRelativeLocationUpdate", "relativeLocation" + event.point.toString())
+      }
+      is MistEvent.onReceivedOrgInfo -> {
+         Log.d("onReceivedOrgInfo", "Token Name" + event.tokenName + "And Org ID :" + event.orgID)
+      }
+      is MistEvent.OnError -> {
+         Log.d("OnError", "Error" + event.error.toString() )
+      }
+      is MistEvent.OnMessage -> {
+         Log.d("OnMessage", "SDK status" + event.message.toString())
+      }
+      is MistEvent.OnReceivedAllMaps -> {
+         for (map in event.maps){
+            Log.d("Map Name", map.toString())
+         }
+      }
+      is MistEvent.OnEnterZone -> {
+         Log.d("OnEnterZone", "region" + event.zone.toString())
+      }
+      is MistEvent.OnExitZone -> {
+         Log.d("OnExitZone", "region" + event.zone.toString())
+      }
+      is MistEvent.OnUpdateVirtualBeaconList -> {
+         if(event.virtualBeacons!=null) {
+            for (vbeacon in event.virtualBeacons){
+               Log.d("OnUpdateVirtualBeaconList", vbeacon.toString())
+            }
+         }
+      }
+      is MistEvent.OnRangeVirtualBeacon -> {
+         Log.d("OnRangeVirtualBeacon", "ranging beacon" + event.virtualBeacon.toString())
+      }
+   }
+}
+```
+
+**Note:** All the methods and their attributes are described in their respective callbacks.
+
+#### <u>ZoneCallback.</u>
 
 As we already went through, a zone is a custom area defined on the Mist map to get notification to provide vicinity-related information to your customer. And this callback will get triggered when a device enters/exits the defined zone area in the Mist portal.  
 
@@ -582,18 +775,18 @@ This callback will be triggered when the app enters our monitoring region (the a
 _Java_:
 ```java 
 @Override
-public void didEnterZone(MistZone mistZone) {
-   Log.d("", "region" + mistZone.toString());
+public void didEnterZone(@NonNull MistZone mistZone) {
+   Log.d("didEnterZone", "region" + mistZone.toString());
 }
 ```
 _Kotlin_:
 ```kotlin
 override fun didEnterZone(mistZone: MistZone?) {
-   Log.d("", "region" + mistZone.toString())
+   Log.d("didEnterZone", "region" + mistZone.toString())
 }
 ```
 
-<u>didExitZone(_ mistZone: MistZone)</u>
+<u>didExitZone</u>
 
 This callback will be triggered when the app exits our monitoring region (the area we marked as a zone in our MistMap).
 Both above methods give us a __mistZone__ object of type __MistZone.__
@@ -603,14 +796,14 @@ Both above methods give us a __mistZone__ object of type __MistZone.__
 _Java_:
 ```java 
 @Override
-public void didExitZone(MistZone mistZone) {
-   Log.d("", "region" + mistZone.toString());
+public void didExitZone(@NonNull MistZone mistZone) {
+   Log.d("didExitZone", "region" + mistZone.toString());
 }
 ```
 _Kotlin_:
 ```kotlin
 override fun didExitZone(mistZone: MistZone?) {
-   Log.d("", "region" + mistZone.toString())
+   Log.d("didExitZone", "region" + mistZone.toString())
 }
 ```
 
@@ -653,7 +846,7 @@ override fun didExitZone(mistZone: MistZone?) {
 | z    | Double    | The z coordinate of the zone position |
 
 
-<u>MapsListCallback.</u>
+### <u>MapsListCallback.</u>
 
 ```kotlin
 void didReceivedAllMaps(ArrayList<MistMap> mistMaps);
@@ -678,14 +871,14 @@ override fun didReceivedAllMaps(mistMaps: ArrayList<MistMap>?) {
 }
 ```
 
-<u>VirtualBeaconCallback.</u>
+### <u>VirtualBeaconCallback.</u>
 
 As we already know, vBeacons can provide proximity-related information, and the good thing is that you can move this vBeacon wherever you want to place it on your floorplan and never have to worry about any battery or relocation problems. It will work the same way as a physical beacon. 
 
 <u>Required methods to be overridden.</u>
 
 1. didRangeVirtualBeacon
-    ```kotlin
+    ```java
     void didRangeVirtualBeacon (MistVirtualBeacon mistVirtualBeacon);
     ```
     Using this callback, we can get the current ranging beacon around us.
@@ -695,14 +888,14 @@ As we already know, vBeacons can provide proximity-related information, and the 
 _Java_:
 ```java 
 @Override
-public void didRangeVirtualBeacon(MistVirtualBeacon mistVirtualBeacon) {
-   Log.d("", "ranging beacon" + mistVirtualBeacon.toString());
+public void didRangeVirtualBeacon(@NonNull MistVirtualBeacon mistVirtualBeacon) {
+   Log.d("didRangeVirtualBeacon", "ranging beacon" + mistVirtualBeacon.toString());
 }
 ```
 _Kotlin_:
 ```kotlin
    override fun didRangeVirtualBeacon(mistVirtualBeacon: MistVirtualBeacon?) {
-   Log.d("", "ranging beacon" + mistVirtualBeacon.toString())
+   Log.d("didRangeVirtualBeacon", "ranging beacon" + mistVirtualBeacon.toString())
 }
 ```
 
@@ -711,6 +904,8 @@ _Kotlin_:
 1.  onVirtualBeaconListUpdated
 
     It will return all the available virtual beacons placed on the floorplan whenever their position and other details are changed from the Mist portal.
+
+    
 
     ```kotlin
     void onVirtualBeaconListUpdated(MistVirtualBeacon[] virtualBeacons);
@@ -728,7 +923,7 @@ public void onVirtualBeaconListUpdated(MistVirtualBeacon[] virtualBeacons) {
 ```
 _Kotlin_:
 ```kotlin
-override fun onVirtualBeaconListUpdated(virtualBeacons: Array<out MistVirtualBeacon>?) {
+override fun onVirtualBeaconListUpdated(virtualBeacons: Array<MistVirtualBeacon?>?) {
    this.availblevBeacons = virtualBeacons
 }
 ```
@@ -788,7 +983,7 @@ It returns the object or array of objects of the type __MistVirtualBeacon.__
 <br>
 
 
-7. And finally, we simply call the stop function in the indoor Location manager to stop the SDK.
+9. And finally, we simply call the stop function in the indoor Location manager to stop the SDK.
     
     a. _Java_: `indoorLocationManager.stop();`
 
@@ -798,7 +993,7 @@ It returns the object or array of objects of the type __MistVirtualBeacon.__
 
 
 # Methods Available in IndoorLocationManager
-    1. public void start(IndoorLocationCallback indoorLocationCallback);
+    1. public void start(mistConfiguration);
     2. public void stop();
     3. public void setVirtualBeaconCallback(VirtualBeaconCallback virtualBeaconCallback);
     4. public void setZoneCallback(ZoneCallback zoneCallback);
@@ -822,13 +1017,14 @@ It returns the object or array of objects of the type __MistVirtualBeacon.__
 
 - Java:
     ```java
-    indoorLocationManager  = IndoorLocationManager.getInstance(this,"<Access Token>");
-    indoorLocationManager.start(this);
+    indoorLocationManager.setMistCallbacks(mistCallbacks);
+    indoorLocationManager.start(mistConfiguration);
     ```
 - Kotlin:
     ```kotlin
-    var indoorLocationManager : IndoorLocationManager = IndoorLocationManager.getInstance(this,"<Access Token>")
-    indoorLocationManager.start(this);
+    private var indoorLocationManager =  IndoorLocationManager
+    indoorLocationManager.mistCallbacks = mistCallbacks
+    indoorLocationManager.start(mistConfiguration)
     ```
 
 ## 2. stop
@@ -901,7 +1097,7 @@ It returns the object or array of objects of the type __MistVirtualBeacon.__
 
 - Java:
     ```java
-    List<Node> nodes = indoorLocationManager.getWayFindingPathTo(new Position(10,10));
+    List<Node> nodes = indoorLocationManager.getWayFindingPathTo(new Position(10.0,10.0));
     ```
 - Kotlin:
     ```kotlin
@@ -982,7 +1178,7 @@ It returns the object or array of objects of the type __MistVirtualBeacon.__
 ## ClientInformationCallback.
 
 1. public void onSuccess(String clientName);
-2. public void onError(ErrorType errorType, String errorMessage);
+2. public void onError(ErrorType error, String message);
 
 <u>OnSuccess</u>
 <br>
@@ -994,13 +1190,13 @@ It returns the object or array of objects of the type __MistVirtualBeacon.__
     ```java
     @Override
     public void onSuccess(String clientName) {
-       Log.d("", "Client Name "+clientName);
+       Log.d("onSuccess", "Client Name "+clientName);
     }
     ```
 - Kotlin:
     ```kotlin
     override fun onSuccess(clientName: String?) {
-      Log.d("", "Client Name $clientName")
+      Log.d("onSuccess", "Client Name $clientName")
     }
     ```
 
@@ -1016,16 +1212,16 @@ It returns the object or array of objects of the type __MistVirtualBeacon.__
 - Java:
    ```java
    @Override
-   public void onError(ErrorType errorType, String errorMessage) {
+   public void onError(@NonNull ErrorType error, @NonNull String message) {
       // Handle the Error cases here
-       Log.d("", "Error Type" + errorType.toString()+ "And Error message is :" + errorMessage);
+       Log.d("onError", "Error Type" + errorType.toString()+ "And Error message is :" + errorMessage);
    }
    ```
 - Kotlin:
     ```kotlin
-    override fun onError(errorType: ErrorType?, errorMessage: String?) {
+    override fun onError(error: ErrorType?, message: String?) {
        // Handle the Error cases here
-       Log.d("", "Error Type" + errorType.toString() + "And Error message is :" + errorMessage)
+       Log.d("onError", "Error Type" + errorType.toString() + "And Error message is :" + errorMessage)
     }
     ```
 
@@ -1035,4 +1231,8 @@ It returns the object or array of objects of the type __MistVirtualBeacon.__
 
 
 <br> 
+
+
+
+
 
