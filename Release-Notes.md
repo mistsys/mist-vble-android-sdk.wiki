@@ -1,6 +1,20 @@
 
 # Current Build
 
+
+## SDK v5.0.0    
+Release Date - 04/02/2025
+* Improved pre check optimizations
+
+## SDK v4.0.7     
+Release Date - 02/07/2025
+* The SDK now supports non-Mist (3rd-party) Eddystone UID, seamlessly considered for location information.
+
+## SDK v4.0.4     
+Release Date - 09/18/2024
+* Support for UAE  
+* Minor fixes 
+
 ## SDK v4.0.3     
 Release Date - 06/17/2024
 * Minor fixes  
