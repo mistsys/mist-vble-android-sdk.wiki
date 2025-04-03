@@ -127,8 +127,8 @@ The Mobile SDK token is a secret key which can be created from the [Mist portal]
 <img width="646" alt="Screenshot 2023-04-15 at 8 26 15 PM" src="https://user-images.githubusercontent.com/122332297/232232499-aaa34657-c2e0-4a86-ba3c-75faa2b15c40.png">
 
 - Create a new invitation. It will ask for the organization name, and once you give the name and hit save, you will get your token. Refer to the image for a better understanding.
- 
-<img width="646" alt="create token" src="https://github.com/user-attachments/assets/90d38cca-e587-41d8-a04a-7869123df0c8">
+
+<img width="646" alt="create token" src="https://github.com/user-attachments/assets/35fe306f-b05f-49f0-ae6d-006ccc7b5804">
        
 
 ## Org ID
@@ -139,7 +139,8 @@ The Org ID is a unique identifier that links an SDK instance to a specific organ
 
 - From the left menu, select Organization > Admin > Settings. The Organization ID appears near the top of the page. You can use the copy button to quickly copy this long string.
 
-![image](https://github.com/user-attachments/assets/fb26bdee-5cdb-4a3f-9d59-7e2e5fe1df57)
+![image](https://github.com/user-attachments/assets/4f1fa908-ab22-4ef9-b896-6129bccd8660)
+
 
 ## Floor Plan - (MistMap)
 
