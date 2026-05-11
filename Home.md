@@ -1,7 +1,7 @@
 <h1> Welcome to the Mist Android Location SDK Integration Guide! </h1>
 
 ## Table of Contents:     
-1. [Introduction]()   
+1. [Introduction](#introduction)   
 2. [System requirements](#system-requirements)   
 3. [Installation](#installation)
     - [Installation using Maven Central](#installation-using-maven-central)  
@@ -10,8 +10,8 @@
     1. [Mobile SDK Token](#mobile-sdk-token)
     1. [Org ID](#org-id)
     1. [Floor Plan](#floor-plan---mistmap)
-    1. [Position Access Points]()
-    1. [WayFinding Paths]()
+    1. [Position Access Points](#position-access-points)
+    1. [WayFinding Paths](#wayfinding-paths)
     1. [Virtual Beacon](#virtual-beacons)
     1. [Zones](#zones)
     1. [App Wakeup](#app-wakeup)                 
@@ -105,11 +105,14 @@ The Mist SDK will require Bluetooth and location services to function on your de
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
     <uses-feature android:name="android.hardware.bluetooth_le"/>
    ```
+
+> **Note:** `BLUETOOTH_CONNECT` is required on Android 12+ (API level 31 and above). Without it, the SDK will crash at runtime when attempting to connect to BLE devices.
 
 Now we are done with adding permissions. The next step is to create a Mobile SDK token to enroll the device in the Mist Cloud.
 
@@ -305,7 +308,9 @@ In Android, we are using ALTBeacon to achieve AppWakeup.
 
     ```
 
-    * Users can specify the required Log levels, client uuid and Battery usage types in the mistConfiguration constructor. This is optional in Kotlin.
+    * Users can specify the required Log levels, client uuid and Battery usage types in the mistConfiguration constructor.
+
+      > **Note (Java vs Kotlin):** In Java, all `MistConfiguration` parameters are positional and must be provided. In Kotlin, only `context`, `token`, and `orgId` are required; all other parameters are optional named arguments.
 
       <ins>Example:</ins>
       
@@ -331,7 +336,7 @@ In Android, we are using ALTBeacon to achieve AppWakeup.
       | INFO         | The standard log level indicating that something happened, the application entered a certain state.|
       | ERROR        | The log level that should be used when the application hits an issue preventing one or more functionalities from properly functioning.|
       | WARNING      | The log level that indicates that something unexpected happened in the application, a problem, or a situation that might disturb one of the processes.|
-      | VERSBOSE     | Very detailed information, intended only for development.|
+      | VERBOSE     | Very detailed information, intended only for development.|
 
 
       **<ins>BatteryUsage types:</ins>**<br></br>
@@ -340,8 +345,8 @@ In Android, we are using ALTBeacon to achieve AppWakeup.
       | batteryUsage                          | Description                                                      |
       | --------------------------------------| ---------------------------------------------------------------- |
       | LOW_BATTERY_USAGE_LOW_ACCURACY        | It consumes low battery power and gives the low accuracy.        |
-      | MEDIUM_BATTERY_USAGE_MEDIUM_ACCURACY  | It uses moderate batery consumption and gives medium accuracy.   | 
-      | HIGH_BATTERY_USAGE_HIGH_ACCURACY      | It uses high battery conumption and also gives the high accuracy.|
+      | MEDIUM_BATTERY_USAGE_MEDIUM_ACCURACY  | It uses moderate battery consumption and gives medium accuracy.   | 
+      | HIGH_BATTERY_USAGE_HIGH_ACCURACY      | It uses high battery consumption and also gives the high accuracy.|
 
       
 5. Start the location SDK. 
@@ -503,7 +508,7 @@ User can handle these events inside onReceiveEvent callback from SDK.
 
 <u>OnRelativeLocationUpdate</u>
 
-This event will get triggered, when relative postions of the client is updated.
+This event will get triggered, when relative positions of the client are updated.
 The main purpose of this sub event is to provide _a relativeLocation_ of type _MistPoint_, which provides detailed information about the current location of the device. 
 
 _Java_:
@@ -548,7 +553,7 @@ override fun onReceiveEvent(event: MistEvent) {
 | lon          | double       | Longitude of the MistPoint in the real-world.        |
 
 
-<u>OnMapUpdate.</u>
+<u>OnMapUpdate</u>
 
 
    <ul> 
@@ -735,11 +740,9 @@ override fun onReceiveEvent(event: MistEvent) {
 
 <u>OnConnectionStatus</u>
 
-This event will be triggered, if the SDK is successfully connected. It will give the value connectionStatus of type **ConnectionStatus** Enum.
+This event will be triggered when the SDK connection status changes. It provides a `connectionStatus` value of type **ConnectionStatus** enum.
 
 <u>Example:</u>
-
-_Java_:
 
 _Java_:
 
@@ -748,7 +751,9 @@ _Java_:
 public void onReceiveEvent(@NonNull MistEvent event) {
 
 if (event instanceof OnConnectionStatus){
-
+      ConnectionStatus status = ((OnConnectionStatus) event).getConnectionStatus();
+      boolean isConnected = status == ConnectionStatus.Connected;
+      Log.d("OnConnectionStatus", "Connected: " + isConnected);
    }
   
 }
@@ -760,7 +765,8 @@ _Kotlin_:
 override fun onReceiveEvent(event: MistEvent) {
    when(event){
       is MistEvent.OnConnectionStatus -> {
-            
+            val isConnected = event.connectionStatus == ConnectionStatus.Connected
+            Log.d("OnConnectionStatus", "Connected: $isConnected")
       }
    }
 }
@@ -869,7 +875,7 @@ override fun onReceiveEvent(event: MistEvent) {
 
 
 <u>OnReceivedAllMaps</u>
-1. This event returns us maps for all sites in the entire organization, when SDK is initialized. It gives us the __array of maps__, which is supposed to be of the __MistMap__ type (properties were explained in detail in the OnMapUpdated event explanation).
+1. This event returns us maps for all sites in the entire organization, when SDK is initialized. It gives us the __array of maps__, which is supposed to be of the __MistMap__ type (properties were explained in detail in the OnMapUpdate event explanation).
 
 _Java_:
 
@@ -905,7 +911,7 @@ As we already know, vBeacons can provide proximity-related information, and the 
 
 <u>OnRangeVirtualBeacon</u>
 
-This event returns the current ranging beacon around user.
+This event returns the current ranging beacon around the user.
 
    _Java_:
 
@@ -1024,6 +1030,20 @@ It returns the object or array of objects of the type __MistVirtualBeacon.__
 <br>
 
 
+8. (Optional) Save or retrieve client information.
+
+    You can associate a display name with the current SDK session:
+
+    _Java_:
+    ```java
+    indoorLocationManager.saveClientInformation("<username>");
+    ```
+    _Kotlin_:
+    ```kotlin
+    indoorLocationManager?.saveClientInformation("<username>")
+    ```
+    The result is returned via the `OnReceivedClientInfo` event in your `onReceiveEvent` callback.
+
 9. And finally, we simply call the stop function in the indoor Location manager to stop the SDK.
     
     a. _Java_: `indoorLocationManager.stop();`
@@ -1037,11 +1057,11 @@ It returns the object or array of objects of the type __MistVirtualBeacon.__
     1. public void start(MistConfiguration mistConfiguration, IndoorLocationCallback indoorLocationCallback);
     2. public void stop();
     3. public List<Node> getWayFindingPathTo(Position destination);
-    5. public void saveClientInformation(String clientName);
-    6. public void getClientInformation();
-    7. public void setBatteryUsage(BatteryUsage batteryUsage)
-    8. public BatteryUsage getBatteryUsage()
-    9. public String clientUUID
+    4. public void saveClientInformation(String clientName);
+    5. public void getClientInformation();
+    6. public void setBatteryUsage(BatteryUsage batteryUsage)
+    7. public BatteryUsage getBatteryUsage()
+    8. public String clientUUID
 
 ## 1. start
 
@@ -1082,7 +1102,7 @@ It returns the object or array of objects of the type __MistVirtualBeacon.__
     indoorLocationManager.stop()
     ```
 
-## 3. getWayfindingPathTo.
+## 3. getWayfindingPathTo
 
 <ul>
     <li>This method will return a list of nodes to be traversed when we want to draw the path towards the destination. </li>
@@ -1104,11 +1124,11 @@ It returns the object or array of objects of the type __MistVirtualBeacon.__
 
 
 
-## 9. saveClientInformation.
+## 4. saveClientInformation
 
 * This method saves the client information to the Mist server (the client is the current user in the session).  
 * The user can send his name to the server via this method, and the SDK will invoke the API to update the username on the server. After this process, we can easily find the user on the map via this name.  
-* It takes the username as parameter. It doesn’t return anything. Since this is an asynchronous function, we get the result from the sdk in the form of in the form of OnReceivedClientInfo Event .
+* It takes the username as parameter. It doesn’t return anything. Since this is an asynchronous function, we get the result from the sdk in the form of OnReceivedClientInfo Event .
 * Usage: 
 
 - Java:
@@ -1121,7 +1141,7 @@ It returns the object or array of objects of the type __MistVirtualBeacon.__
     ```
 * and the result will be returned in OnReceivedClientInfo Event.
 
-## 10 - getClientInformation.
+## 5. getClientInformation
 
 <ul>
     <li>It fetches the client information from the server and returns it to the application in the form of OnReceivedClientInfo Event </li>
@@ -1138,7 +1158,7 @@ It returns the object or array of objects of the type __MistVirtualBeacon.__
     indoorLocationManager.getClientInformation()
     ```
 
-## 10 - clientUUID.
+## 6. clientUUID
 <ul>
     <li>This variable will give us the current Mist User UUID from the sdk. </li>
    
